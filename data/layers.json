@@ -46,6 +46,12 @@
    "title": "Validation",
    "lens": "validation",
    "about": "Eval of the agent's writing: Pydantic checks format and meaning of world.json and timetable.json; red marks what fails."
+  },
+  {
+   "id": "crew",
+   "title": "Crew rescheduling",
+   "lens": "crew",
+   "about": "Potthoff et al. (2010) set-covering MILP: after the delays, every driver gets one completion, every task is driven or cancelled."
   }
  ]
 }

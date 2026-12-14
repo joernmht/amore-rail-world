@@ -3,7 +3,7 @@ const MapView = (() => {
   const C = {field: '#001450', trk: '#dbe9ee', stn: '#36b8bf', trn: '#f0922e', red: '#ff667e', ok: '#7ee0a1', vio: '#a98bf0', ink: '#eaf1ff', dim: '#8fa6d6'};
   const FONT = '"Noto Sans", system-ui, sans-serif';
   let cv, ctx, W = 0, H = 0, s = 1, ox = 0, oy = 0, lens = 'world', geo = {}, terrainCv = null, started = false;
-  const D = {world: null, timetable: null, conflicts: null, solution: null, dispatch: null, demand: null, disruptions: null, costs: null, lineplan: null, harness: null, process: null, validation: null};
+  const D = {world: null, timetable: null, conflicts: null, solution: null, dispatch: null, demand: null, disruptions: null, costs: null, lineplan: null, harness: null, process: null, validation: null, crew: null};
   const opts = {T: 1, speed: 1.25, solved: true};
   const st = {t0: performance.now(), routes: [], seen: null, fresh: {}, hits: [], dis: new Set(), policy: 'detour'};
   const X = x => ox + x * s, Y = y => oy + y * s;
@@ -372,6 +372,22 @@ const MapView = (() => {
         txt(c.skipped ? '–' : c.ok ? '✓' : '✕', x0 + F * .4, y, F * 1.2, col, 'center', 600, false); txt(c.name + (c.n > 1 ? `  (${c.n})` : ''), x0 + F * 1.4, y, F, col === C.ok ? C.ink : col, 'left', 600, false); y += F * 1.35;
         for (const e of c.errors.slice(0, 2)) { txt(e.slice(0, 60), x0 + F * 1.4, y - F * .1, F * .8, C.red, 'left', 400, false); y += F * 1.1; } }
       bottomChips([[`${nOk} / ${V.checks.length} checks pass`, nOk === V.checks.length ? C.ok : C.red, '#001450'], [V.tool + ' · scripts/validate.py', '#123a8a', C.ink, C.ok]]);
+    },
+
+    // crew rescheduling (Potthoff et al. 2010): changed duties as driver paths, cancelled tasks red, model as formulas
+    crew() {
+      const P = D.crew; drawTracks(.3); drawStations(.8); title('Crew rescheduling', 'Potthoff, Huisman, Desaulniers (2010): one completion per driver, every task driven or cancelled'); if (!P) return;
+      const along = (sts, off) => { let poly = []; for (let i = 1; i < sts.length; i++) { const q = path(sts[i - 1], sts[i]) || []; for (let j = 1; j < q.length; j++) { const g = link(q[j - 1], q[j]); if (g) poly = poly.concat(g.poly); } } return poly.length ? offset(poly, off) : null; };
+      for (const c of P.cancelled_paths || []) { const p = along(c, 0); if (p) stroke(p, C.red, px(3, .6), [6, 6]); }
+      P.duties.filter(d => d.changed).forEach((d, n) => { const o = (n % 3 - 1) * 1.4, old = along(d.old_path, o), nw = d.new.length ? along(d.path, o) : null;
+        if (old) stroke(old, 'rgba(143,166,214,.55)', px(2, .35), [3, 5]); if (nw) stroke(nw, C.ok, px(3, .55));
+        const at = S(d.at); if (at) chip(`${d.id} · ${d.new.length ? d.new.join(' → ') : 'stays at ' + at.name}`, X(at.x), Y(at.y) + (5.5 + n * 2.3) * s * (at.label === 'n' ? 1 : -1), px(10, 1.15), C.ok, '#001450'); });
+      const F = px(13, 1.45), x0 = 22; let y = 30 + 6 * s;
+      ctx.fillStyle = 'rgba(0,14,58,.9)'; ctx.beginPath(); ctx.roundRect(x0 - 10, y - F * 1.2, F * 22, F * 6.6, 12); ctx.fill();
+      P.formulas.forEach((f, i) => { txt((i ? 's.t.  ' : '') + f, x0, y, i ? F : F * 1.1, i ? C.ink : C.trn, 'left', 600, false); y += F * 1.4; });
+      txt(`(1) cost  (2) cover or cancel  (3) one completion per duty`, x0, y, F * .8, C.dim, 'left', 400, false);
+      bottomChips([[`rescheduling at ${hhmm(P.T0)}`, '#123a8a', C.ink, C.stn], [`${P.n_duties} drivers · ${P.n_tasks} tasks · ${P.n_columns} columns`, '#123a8a', C.ink, C.vio],
+        [`${P.duties.filter(d => d.changed).length} duties changed`, C.ok, '#001450'], [`${P.cancelled.length} cancelled`, P.cancelled.length ? C.red : '#123a8a', P.cancelled.length ? '#001450' : C.ink], [`cost ${P.cost}`, C.trn, '#001450']]);
     },
 
     // what an agent sees and can do: a window and a few levers

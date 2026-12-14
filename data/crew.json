@@ -1,0 +1,481 @@
+{
+ "paper": "Potthoff, Huisman, Desaulniers (2010), Transportation Science 44(4)",
+ "T0": 420,
+ "formulas": [
+  "min Σδ Σk c_k^δ x_k^δ + Σi f_i y_i",
+  "Σδ Σk a_ik^δ x_k^δ + y_i ≥ 1   ∀ tasks i",
+  "Σk x_k^δ = 1   ∀ duties δ",
+  "x, y ∈ {0,1}"
+ ],
+ "n_tasks": 48,
+ "n_duties": 15,
+ "n_columns": 668,
+ "broken": [
+  "D8",
+  "D9",
+  "D11"
+ ],
+ "cancelled": [
+  "RB 4-2",
+  "RB 4-5",
+  "RE 5-3"
+ ],
+ "cost": 3380,
+ "duties": [
+  {
+   "id": "D1",
+   "base": "CB",
+   "at": "BE",
+   "old": [
+    "ICE 1-2",
+    "S 1-5",
+    "S 1-3",
+    "RE 3-3"
+   ],
+   "new": [
+    "ICE 1-2",
+    "S 1-5",
+    "S 1-3",
+    "RE 3-3"
+   ],
+   "changed": false,
+   "cost": 0,
+   "path": [
+    "BE",
+    "LE",
+    "HA",
+    "LE",
+    "DD"
+   ],
+   "old_path": [
+    "BE",
+    "LE",
+    "HA",
+    "LE",
+    "DD"
+   ]
+  },
+  {
+   "id": "D2",
+   "base": "BE",
+   "at": "DD",
+   "old": [
+    "RB 11-5",
+    "RB 11-3",
+    "RE 3-6"
+   ],
+   "new": [
+    "RB 11-5",
+    "RB 11-3",
+    "RE 3-6"
+   ],
+   "changed": false,
+   "cost": 0,
+   "path": [
+    "DD",
+    "CB",
+    "DD",
+    "LE"
+   ],
+   "old_path": [
+    "DD",
+    "CB",
+    "DD",
+    "LE"
+   ]
+  },
+  {
+   "id": "D3",
+   "base": "HA",
+   "at": "LE",
+   "old": [
+    "ICE 1-5",
+    "RE 10-2",
+    "RE 10-6"
+   ],
+   "new": [
+    "ICE 1-5",
+    "RE 10-2",
+    "RE 10-6"
+   ],
+   "changed": false,
+   "cost": 0,
+   "path": [
+    "LE",
+    "BE",
+    "CB",
+    "BE"
+   ],
+   "old_path": [
+    "LE",
+    "BE",
+    "CB",
+    "BE"
+   ]
+  },
+  {
+   "id": "D4",
+   "base": "MD",
+   "at": "HA",
+   "old": [
+    "RE 5-2",
+    "ICE 2-6"
+   ],
+   "new": [
+    "RE 5-2",
+    "ICE 2-6"
+   ],
+   "changed": false,
+   "cost": 0,
+   "path": [
+    "HA",
+    "DD",
+    "BE"
+   ],
+   "old_path": [
+    "HA",
+    "DD",
+    "BE"
+   ]
+  },
+  {
+   "id": "D5",
+   "base": "LE",
+   "at": "CB",
+   "old": [
+    "RE 10-5",
+    "RE 6-6"
+   ],
+   "new": [
+    "RE 10-5",
+    "RE 6-6"
+   ],
+   "changed": false,
+   "cost": 0,
+   "path": [
+    "CB",
+    "BE",
+    "MD"
+   ],
+   "old_path": [
+    "CB",
+    "BE",
+    "MD"
+   ]
+  },
+  {
+   "id": "D6",
+   "base": "CH",
+   "at": "LE",
+   "old": [
+    "RE 8-2",
+    "RE 8-5",
+    "ICE 1-6",
+    "RE 10-3"
+   ],
+   "new": [
+    "RE 8-2",
+    "RE 8-5",
+    "ICE 1-6",
+    "RE 10-3"
+   ],
+   "changed": false,
+   "cost": 0,
+   "path": [
+    "LE",
+    "CH",
+    "LE",
+    "BE",
+    "CB"
+   ],
+   "old_path": [
+    "LE",
+    "CH",
+    "LE",
+    "BE",
+    "CB"
+   ]
+  },
+  {
+   "id": "D7",
+   "base": "HA",
+   "at": "DD",
+   "old": [
+    "ICE 2-5",
+    "ICE 1-3",
+    "S 1-6"
+   ],
+   "new": [
+    "ICE 2-5",
+    "ICE 1-3",
+    "S 1-6"
+   ],
+   "changed": false,
+   "cost": 0,
+   "path": [
+    "DD",
+    "BE",
+    "LE",
+    "HA"
+   ],
+   "old_path": [
+    "DD",
+    "BE",
+    "LE",
+    "HA"
+   ]
+  },
+  {
+   "id": "D8",
+   "base": "BE",
+   "at": "HA",
+   "old": [
+    "RB 7-5",
+    "RE 6-3"
+   ],
+   "new": [
+    "RB 7-6"
+   ],
+   "changed": true,
+   "cost": 120,
+   "path": [
+    "HA",
+    "MD"
+   ],
+   "old_path": [
+    "HA",
+    "MD",
+    "BE"
+   ]
+  },
+  {
+   "id": "D9",
+   "base": "MD",
+   "at": "BE",
+   "old": [
+    "ICE 2-2",
+    "RE 5-5",
+    "RB 7-6"
+   ],
+   "new": [
+    "ICE 2-2",
+    "RE 5-5"
+   ],
+   "changed": true,
+   "cost": 100,
+   "path": [
+    "BE",
+    "DD",
+    "HA"
+   ],
+   "old_path": [
+    "BE",
+    "DD",
+    "HA",
+    "MD"
+   ]
+  },
+  {
+   "id": "D10",
+   "base": "DD",
+   "at": "CB",
+   "old": [
+    "RB 11-2",
+    "RE 3-5",
+    "RE 8-3",
+    "RE 8-6"
+   ],
+   "new": [
+    "RB 11-2",
+    "RE 3-5",
+    "RE 8-3",
+    "RE 8-6"
+   ],
+   "changed": false,
+   "cost": 0,
+   "path": [
+    "CB",
+    "DD",
+    "LE",
+    "CH",
+    "LE"
+   ],
+   "old_path": [
+    "CB",
+    "DD",
+    "LE",
+    "CH",
+    "LE"
+   ]
+  },
+  {
+   "id": "D11",
+   "base": "BE",
+   "at": "MD",
+   "old": [
+    "RB 7-2",
+    "RB 4-2",
+    "RB 4-5",
+    "RE 5-3"
+   ],
+   "new": [
+    "RB 7-2",
+    "RB 7-5",
+    "RE 6-3"
+   ],
+   "changed": true,
+   "cost": 160,
+   "path": [
+    "MD",
+    "HA",
+    "MD",
+    "BE"
+   ],
+   "old_path": [
+    "MD",
+    "HA",
+    "LE",
+    "HA",
+    "DD"
+   ]
+  },
+  {
+   "id": "D12",
+   "base": "LE",
+   "at": "MD",
+   "old": [
+    "RE 6-2",
+    "ICE 2-3",
+    "RE 5-6"
+   ],
+   "new": [
+    "RE 6-2",
+    "ICE 2-3",
+    "RE 5-6"
+   ],
+   "changed": false,
+   "cost": 0,
+   "path": [
+    "MD",
+    "BE",
+    "DD",
+    "HA"
+   ],
+   "old_path": [
+    "MD",
+    "BE",
+    "DD",
+    "HA"
+   ]
+  },
+  {
+   "id": "D13",
+   "base": "CB",
+   "at": "BE",
+   "old": [
+    "RE 6-5",
+    "RB 7-3",
+    "RB 4-3",
+    "RB 4-6"
+   ],
+   "new": [
+    "RE 6-5",
+    "RB 7-3",
+    "RB 4-3",
+    "RB 4-6"
+   ],
+   "changed": false,
+   "cost": 0,
+   "path": [
+    "BE",
+    "MD",
+    "HA",
+    "LE",
+    "HA"
+   ],
+   "old_path": [
+    "BE",
+    "MD",
+    "HA",
+    "LE",
+    "HA"
+   ]
+  },
+  {
+   "id": "D14",
+   "base": "DD",
+   "at": "CH",
+   "old": [
+    "RB 9-2",
+    "RB 9-5",
+    "RB 9-3",
+    "RB 9-6"
+   ],
+   "new": [
+    "RB 9-2",
+    "RB 9-5",
+    "RB 9-3",
+    "RB 9-6"
+   ],
+   "changed": false,
+   "cost": 0,
+   "path": [
+    "CH",
+    "DD",
+    "CH",
+    "DD",
+    "CH"
+   ],
+   "old_path": [
+    "CH",
+    "DD",
+    "CH",
+    "DD",
+    "CH"
+   ]
+  },
+  {
+   "id": "D15",
+   "base": "HA",
+   "at": "HA",
+   "old": [
+    "S 1-2",
+    "RE 3-2",
+    "RB 11-6"
+   ],
+   "new": [
+    "S 1-2",
+    "RE 3-2",
+    "RB 11-6"
+   ],
+   "changed": false,
+   "cost": 0,
+   "path": [
+    "HA",
+    "LE",
+    "DD",
+    "CB"
+   ],
+   "old_path": [
+    "HA",
+    "LE",
+    "DD",
+    "CB"
+   ]
+  }
+ ],
+ "cancelled_paths": [
+  [
+   "HA",
+   "LE"
+  ],
+  [
+   "LE",
+   "HA"
+  ],
+  [
+   "HA",
+   "DD"
+  ]
+ ]
+}

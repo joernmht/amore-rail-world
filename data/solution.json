@@ -2,6 +2,174 @@
  "total_delay_min": 190,
  "trains": [
   {
+   "id": "RE 6-1",
+   "service": "RE 6",
+   "stops": [
+    {
+     "station": "MD",
+     "dep": 385
+    },
+    {
+     "station": "BE",
+     "arr": 407
+    }
+   ]
+  },
+  {
+   "id": "RE 6-2",
+   "service": "RE 6",
+   "stops": [
+    {
+     "station": "MD",
+     "dep": 445
+    },
+    {
+     "station": "BE",
+     "arr": 467
+    }
+   ]
+  },
+  {
+   "id": "RE 6-3",
+   "service": "RE 6",
+   "stops": [
+    {
+     "station": "MD",
+     "dep": 505
+    },
+    {
+     "station": "BE",
+     "arr": 527
+    }
+   ]
+  },
+  {
+   "id": "RE 6-4",
+   "service": "RE 6",
+   "stops": [
+    {
+     "station": "BE",
+     "dep": 390
+    },
+    {
+     "station": "MD",
+     "arr": 412
+    }
+   ]
+  },
+  {
+   "id": "RE 6-5",
+   "service": "RE 6",
+   "stops": [
+    {
+     "station": "BE",
+     "dep": 450
+    },
+    {
+     "station": "MD",
+     "arr": 472
+    }
+   ]
+  },
+  {
+   "id": "RE 6-6",
+   "service": "RE 6",
+   "stops": [
+    {
+     "station": "BE",
+     "dep": 510
+    },
+    {
+     "station": "MD",
+     "arr": 532
+    }
+   ]
+  },
+  {
+   "id": "RB 7-1",
+   "service": "RB 7",
+   "stops": [
+    {
+     "station": "MD",
+     "dep": 365
+    },
+    {
+     "station": "HA",
+     "arr": 376
+    }
+   ]
+  },
+  {
+   "id": "RB 7-2",
+   "service": "RB 7",
+   "stops": [
+    {
+     "station": "MD",
+     "dep": 425
+    },
+    {
+     "station": "HA",
+     "arr": 436
+    }
+   ]
+  },
+  {
+   "id": "RB 7-3",
+   "service": "RB 7",
+   "stops": [
+    {
+     "station": "MD",
+     "dep": 485
+    },
+    {
+     "station": "HA",
+     "arr": 496
+    }
+   ]
+  },
+  {
+   "id": "RB 7-4",
+   "service": "RB 7",
+   "stops": [
+    {
+     "station": "HA",
+     "dep": 410
+    },
+    {
+     "station": "MD",
+     "arr": 421
+    }
+   ]
+  },
+  {
+   "id": "RB 7-5",
+   "service": "RB 7",
+   "stops": [
+    {
+     "station": "HA",
+     "dep": 470
+    },
+    {
+     "station": "MD",
+     "arr": 481
+    }
+   ]
+  },
+  {
+   "id": "RB 7-6",
+   "service": "RB 7",
+   "stops": [
+    {
+     "station": "HA",
+     "dep": 530
+    },
+    {
+     "station": "MD",
+     "arr": 541
+    }
+   ]
+  },
+  {
    "id": "ICE 1-1",
    "service": "ICE 1",
    "stops": [

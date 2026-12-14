@@ -15,7 +15,7 @@ def run_min(a, b):
 # service, route, minute past the hour forward, minute past the hour back
 # (single track Halle-Leipzig: RB 4 uses :40-:50 and :55-:05, RE 5 uses :10-:20 and :23-:33)
 MIN = {"ICE 1": (0, 5), "ICE 2": (15, 20), "RE 3": (30, 35), "RB 4": (40, 55), "RE 5": (10, 55),
-       "S 1": (0, 30)}  # commuter: track is full, so S 1 clashes with RB 4 and RE 5 on the single track
+       "S 1": (0, 30), "RE 6": (25, 30), "RB 7": (5, 50)}  # commuter: track is full, so S 1 clashes with RB 4 and RE 5 on the single track
 LINES = [(sv["id"], sv["route"], *MIN[sv["id"]]) for sv in w["services"]]  # routes come from world.json
 trains = []
 for sv, route, m_fw, m_bw in LINES:

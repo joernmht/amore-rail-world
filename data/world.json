@@ -6,6 +6,7 @@
  ],
  "terrain": {
   "towns": [
+   {"x": 30, "y": 16, "size": 2},
    {
     "x": 92,
     "y": 18,
@@ -103,7 +104,8 @@
    "size": 1,
    "label": "n",
    "platforms": 2
-  }
+  },
+  {"id": "MD", "name": "Magdeburg", "x": 30, "y": 16, "size": 2, "label": "n", "platforms": 3}
  ],
  "roads": [
   {
@@ -138,6 +140,8 @@
   }
  ],
  "links": [
+  {"a": "MD", "b": "BE", "tracks": 2, "via": [[60, 11]]},
+  {"a": "MD", "b": "HA", "tracks": 2, "via": [[22, 30]]},
   {
    "a": "BE",
    "b": "BF",
@@ -233,6 +237,8 @@
   }
  ],
  "services": [
+  {"id": "RE 6", "route": ["MD", "BE"], "trains": 2, "minutes": 60},
+  {"id": "RB 7", "route": ["MD", "HA"], "trains": 1, "minutes": 40},
   {
    "id": "ICE 1",
    "route": [

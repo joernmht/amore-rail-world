@@ -184,6 +184,15 @@
    ],
    "trains": 2,
    "minutes": 40
+  },
+  {
+   "id": "S 1",
+   "route": [
+    "HA",
+    "LE"
+   ],
+   "trains": 1,
+   "minutes": 30
   }
  ]
 }

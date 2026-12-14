@@ -40,6 +40,12 @@
    "title": "Process",
    "lens": "process",
    "about": "How we work: class decides, J\u00f6rn speaks, transcript goes to Claude Code, it edits data and runs scripts, commits, the map re-reads the data, everyone sees it."
+  },
+  {
+   "id": "validation",
+   "title": "Validation",
+   "lens": "validation",
+   "about": "Eval of the agent's writing: Pydantic checks format and meaning of world.json and timetable.json; red marks what fails."
   }
  ]
 }

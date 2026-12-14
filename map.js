@@ -3,7 +3,7 @@ const MapView = (() => {
   const C = {field: '#001450', trk: '#dbe9ee', stn: '#36b8bf', trn: '#f0922e', red: '#ff667e', ok: '#7ee0a1', vio: '#a98bf0', ink: '#eaf1ff', dim: '#8fa6d6'};
   const FONT = '"Noto Sans", system-ui, sans-serif';
   let cv, ctx, W = 0, H = 0, s = 1, ox = 0, oy = 0, lens = 'world', geo = {}, terrainCv = null, started = false;
-  const D = {world: null, timetable: null, conflicts: null, solution: null, dispatch: null, demand: null, disruptions: null, costs: null, lineplan: null, harness: null, process: null};
+  const D = {world: null, timetable: null, conflicts: null, solution: null, dispatch: null, demand: null, disruptions: null, costs: null, lineplan: null, harness: null, process: null, validation: null};
   const opts = {T: 1, speed: 1.25, solved: true};
   const st = {t0: performance.now(), routes: [], seen: null, fresh: {}, hits: [], dis: new Set(), policy: 'detour'};
   const X = x => ox + x * s, Y = y => oy + y * s;
@@ -358,6 +358,20 @@ const MapView = (() => {
         chip(`${i + 1}  ${p.who}`, x, y - F * .7, F * (on ? 1.25 : 1.05), on ? col : '#0a2468', on ? '#001450' : C.ink, 'center', col);
         txt(p.what, x, y + F * 1.3, F * .9, on ? C.ink : C.dim, 'center', 500); });
       txt('↻', cx, cy - F, F * 3, 'rgba(240,146,46,.6)', 'center', 600, false); txt(P.note, cx, cy + F * 1.6, F * .95, C.dim, 'center', 400, false);
+    },
+
+    // eval: Pydantic checks what the agent wrote; green = valid, red = the objects that fail
+    validation() {
+      const V = D.validation; title('Validation', 'is what the agent wrote into the world valid? schema + meaning, checked by Pydantic'); if (!V) return;
+      const bad = new Set(V.bad || []);
+      for (const g of Object.values(geo)) stroke(g.poly, bad.has(g.a + '-' + g.b) || bad.has(g.b + '-' + g.a) ? C.red : 'rgba(126,224,161,.55)', px(2, .45));
+      for (const t of stations()) { ctx.beginPath(); ctx.arc(X(t.x), Y(t.y), 1.6 * s, 0, 6.3); ctx.fillStyle = bad.has(t.id) ? C.red : C.ok; ctx.fill(); txt(t.name, X(t.x), Y(t.y) + (t.label === 'n' ? -3 : 3.2) * s, px(11, 1.4), C.dim, 'center', 500); }
+      const F = px(14, 1.55), x0 = 22; let y = 30 + 6 * s; const nOk = V.checks.filter(c => c.ok && !c.skipped).length;
+      ctx.fillStyle = 'rgba(0,14,58,.9)'; ctx.beginPath(); ctx.roundRect(x0 - 10, y - F * 1.2, F * 24, F * (1.6 + V.checks.reduce((a, c) => a + 1.35 + Math.min(2, c.errors.length) * 1.1, 0)), 12); ctx.fill();
+      for (const c of V.checks) { const col = c.skipped ? C.dim : c.ok ? C.ok : C.red;
+        txt(c.skipped ? '–' : c.ok ? '✓' : '✕', x0 + F * .4, y, F * 1.2, col, 'center', 600, false); txt(c.name + (c.n > 1 ? `  (${c.n})` : ''), x0 + F * 1.4, y, F, col === C.ok ? C.ink : col, 'left', 600, false); y += F * 1.35;
+        for (const e of c.errors.slice(0, 2)) { txt(e.slice(0, 60), x0 + F * 1.4, y - F * .1, F * .8, C.red, 'left', 400, false); y += F * 1.1; } }
+      bottomChips([[`${nOk} / ${V.checks.length} checks pass`, nOk === V.checks.length ? C.ok : C.red, '#001450'], [V.tool + ' · scripts/validate.py', '#123a8a', C.ink, C.ok]]);
     },
 
     // what an agent sees and can do: a window and a few levers

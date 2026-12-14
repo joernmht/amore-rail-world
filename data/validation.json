@@ -1,0 +1,76 @@
+{
+ "tool": "Pydantic 2.14.4",
+ "checks": [
+  {
+   "name": "format world.json",
+   "ok": true,
+   "skipped": false,
+   "errors": [],
+   "n": 0
+  },
+  {
+   "name": "unique ids",
+   "ok": true,
+   "skipped": false,
+   "errors": [],
+   "n": 0
+  },
+  {
+   "name": "links between stations",
+   "ok": true,
+   "skipped": false,
+   "errors": [],
+   "n": 0
+  },
+  {
+   "name": "routes on tracks",
+   "ok": true,
+   "skipped": false,
+   "errors": [],
+   "n": 0
+  },
+  {
+   "name": "station on a town",
+   "ok": true,
+   "skipped": false,
+   "errors": [],
+   "n": 0
+  },
+  {
+   "name": "stations spread out",
+   "ok": true,
+   "skipped": false,
+   "errors": [],
+   "n": 0
+  },
+  {
+   "name": "format timetable.json",
+   "ok": true,
+   "skipped": false,
+   "errors": [],
+   "n": 0
+  },
+  {
+   "name": "trains on tracks",
+   "ok": true,
+   "skipped": false,
+   "errors": [],
+   "n": 0
+  },
+  {
+   "name": "times go forward",
+   "ok": true,
+   "skipped": false,
+   "errors": [],
+   "n": 0
+  },
+  {
+   "name": "services exist",
+   "ok": true,
+   "skipped": false,
+   "errors": [],
+   "n": 0
+  }
+ ],
+ "bad": []
+}

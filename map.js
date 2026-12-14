@@ -3,7 +3,7 @@ const MapView = (() => {
   const C = {field: '#001450', trk: '#dbe9ee', stn: '#36b8bf', trn: '#f0922e', red: '#ff667e', ok: '#7ee0a1', vio: '#a98bf0', ink: '#eaf1ff', dim: '#8fa6d6'};
   const FONT = '"Noto Sans", system-ui, sans-serif';
   let cv, ctx, W = 0, H = 0, s = 1, ox = 0, oy = 0, lens = 'world', geo = {}, terrainCv = null, started = false;
-  const D = {world: null, timetable: null, conflicts: null, solution: null, dispatch: null, demand: null, disruptions: null};
+  const D = {world: null, timetable: null, conflicts: null, solution: null, dispatch: null, demand: null, disruptions: null, costs: null};
   const opts = {T: 1, speed: 1.25, solved: true};
   const st = {t0: performance.now(), routes: [], seen: null, fresh: {}, hits: [], dis: new Set(), policy: 'detour'};
   const X = x => ox + x * s, Y = y => oy + y * s;
@@ -196,6 +196,17 @@ const MapView = (() => {
     for (const sta of stations()) { if (!sta.platforms) continue; const k = n[sta.id] || 0, full = k >= sta.platforms, y = Y(sta.y) + (sta.label === 'n' ? 3.4 : -3.4) * s;
       chip(`${k}/${sta.platforms}${q[sta.id] ? ' +' + q[sta.id] + ' waiting' : ''}`, X(sta.x) + 5.5 * s, y, px(11, 1.25), full ? C.red : '#123a8a', full ? '#001450' : C.ink, 'left', full ? '#fff' : C.stn); } }
   // the plan as it runs: solved (or plain) timetable, around disruptions, through station capacity
+  // cost of the running plan against the timetable (data/costs.json): delay per minute, cancellation, extra detour minutes
+  function costOf(R) {
+    const c = D.costs; if (!c || !D.timetable) return null; const ref = {}; D.timetable.trains.forEach(tr => ref[tr.id] = tr);
+    const cls = id => String(ref[id]?.service || id).split(' ')[0], last = tr => tr.stops[tr.stops.length - 1].arr;
+    let delay = 0, cancel = 0;
+    for (const tr of R.trains) if (ref[tr.id]) delay += Math.max(0, last(tr) - last(ref[tr.id])) * (c.delay_per_min?.[cls(tr.id)] || 0);
+    for (const id of R.cancelled) cancel += c.cancel_per_train?.[cls(id)] || 0;
+    const detour = R.extra * (c.detour_per_extra_min || 0);
+    return {delay, cancel, detour, total: delay + cancel + detour, cur: c.currency || '€'};
+  }
+  const costChip = R => { const k = costOf(R); return k ? [[`cost ${k.cur} ${Math.round(k.total).toLocaleString('en')}`, C.trn, '#001450'], [`delay ${Math.round(k.delay).toLocaleString('en')} · cancel ${k.cancel.toLocaleString('en')} · detour ${k.detour.toLocaleString('en')}`, '#123a8a', C.ink, C.trn]] : []; };
   const running = () => { const R = replan(D.solution || D.timetable); R.trains = capacity(R.trains); return R; };
   function drawTrain(tr, col = C.trn, label = true) {
     const L = 5.6 * s, hgt = 2.1 * s; ctx.save(); ctx.translate(X(tr.x), Y(tr.y)); const flip = Math.cos(tr.ang) < 0; ctx.rotate(tr.ang);
@@ -210,7 +221,7 @@ const MapView = (() => {
 
   // ------------------------------------------------------------ lenses
   const LENS = {
-    world(t) { drawTracks(); drawStations(); if (D.timetable) { const R = running(); trainsFrom({trains: R.trains}, t).forEach(tr => drawTrain(tr, tr.waiting || R.detoured.has(tr.id) ? C.red : C.trn)); drawLoad(R.trains, t); } else trains(t).forEach(tr => drawTrain(tr));  /* solved timetable + disruptions + station capacity */ if (D.timetable || st.routes.length) clock(t);
+    world(t) { drawTracks(); drawStations(); if (D.timetable) { const R = running(); trainsFrom({trains: R.trains}, t).forEach(tr => drawTrain(tr, tr.waiting || R.detoured.has(tr.id) ? C.red : C.trn)); drawLoad(R.trains, t); bottomChips(costChip(R)); } else trains(t).forEach(tr => drawTrain(tr));  /* solved timetable + disruptions + station capacity */ if (D.timetable || st.routes.length) clock(t);
       if (!stations().length && !Object.keys(D.world?.terrain || {}).length) txt('an empty world', W / 2, H / 2, px(18, 2.2), 'rgba(207,227,232,.35)', 'center', 400, false); },
 
     tokens() {
@@ -295,7 +306,7 @@ const MapView = (() => {
       const pol = st.policy === 'detour' ? 'on disruption: DETOUR' : 'on disruption: CANCEL', y0 = H - 3.2 * s - 30;
       ctx.font = `600 ${px(14, 1.5)}px ${FONT}`; const pw = ctx.measureText(pol).width + px(14, 1.5) * 1.1;
       bottomChips([[pol, st.policy === 'detour' ? C.vio : C.red, '#001450'], [`${st.dis.size} line${st.dis.size === 1 ? '' : 's'} blocked`, '#123a8a', C.ink, C.red],
-        [`${R.cancelled.length} cancelled`, R.cancelled.length ? C.red : '#123a8a', R.cancelled.length ? '#001450' : C.ink], [`${R.detoured.size} detoured · +${R.extra} min`, '#123a8a', C.ink, C.red]]);
+        [`${R.cancelled.length} cancelled`, R.cancelled.length ? C.red : '#123a8a', R.cancelled.length ? '#001450' : C.ink], [`${R.detoured.size} detoured · +${R.extra} min`, '#123a8a', C.ink, C.red], ...costChip(R).slice(0, 1)]);
       st.hits.push({x0: 22, y0: y0 - px(14, 1.5), x1: 22 + pw, y1: y0 + px(14, 1.5), policy: true}); clock(t);
     },
 

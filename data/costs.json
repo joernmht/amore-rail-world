@@ -1,0 +1,7 @@
+{
+ "currency": "€",
+ "about": "cost of the running plan vs. the timetable; train class = first word of the service",
+ "delay_per_min": {"ICE": 100, "RE": 50, "RB": 30, "S": 25},
+ "cancel_per_train": {"ICE": 8000, "RE": 3000, "RB": 1500, "S": 1200},
+ "detour_per_extra_min": 40
+}

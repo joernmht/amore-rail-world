@@ -1,48 +1,296 @@
 {
  "name": "Our rail world",
- "size": [160, 90],
+ "size": [
+  160,
+  90
+ ],
  "terrain": {
   "towns": [
-   {"x": 92, "y": 18, "size": 4},
-   {"x": 45, "y": 60, "size": 3},
-   {"x": 122, "y": 68, "size": 3},
-   {"x": 20, "y": 44, "size": 2},
-   {"x": 56, "y": 38, "size": 1},
-   {"x": 84, "y": 64, "size": 1},
-   {"x": 108, "y": 44, "size": 1}
+   {
+    "x": 92,
+    "y": 18,
+    "size": 4
+   },
+   {
+    "x": 45,
+    "y": 60,
+    "size": 3
+   },
+   {
+    "x": 122,
+    "y": 68,
+    "size": 3
+   },
+   {
+    "x": 20,
+    "y": 44,
+    "size": 2
+   },
+   {
+    "x": 56,
+    "y": 38,
+    "size": 1
+   },
+   {
+    "x": 84,
+    "y": 64,
+    "size": 1
+   },
+   {
+    "x": 108,
+    "y": 44,
+    "size": 1
+   }
   ]
  },
  "stations": [
-  {"id": "BE", "name": "Berlin", "x": 92, "y": 18, "size": 4, "label": "n"},
-  {"id": "LE", "name": "Leipzig", "x": 45, "y": 60, "size": 3},
-  {"id": "DD", "name": "Dresden", "x": 122, "y": 68, "size": 3},
-  {"id": "HA", "name": "Halle", "x": 20, "y": 44, "size": 2, "label": "n"},
-  {"id": "BF", "name": "Bitterfeld", "x": 56, "y": 38, "size": 1, "label": "n"},
-  {"id": "RI", "name": "Riesa", "x": 84, "y": 64, "size": 1},
-  {"id": "EW", "name": "Elsterwerda", "x": 108, "y": 44, "size": 1, "label": "n"}
+  {
+   "id": "BE",
+   "name": "Berlin",
+   "x": 92,
+   "y": 18,
+   "size": 4,
+   "label": "n",
+   "platforms": 4
+  },
+  {
+   "id": "LE",
+   "name": "Leipzig",
+   "x": 45,
+   "y": 60,
+   "size": 3,
+   "platforms": 3
+  },
+  {
+   "id": "DD",
+   "name": "Dresden",
+   "x": 122,
+   "y": 68,
+   "size": 3,
+   "platforms": 3
+  },
+  {
+   "id": "HA",
+   "name": "Halle",
+   "x": 20,
+   "y": 44,
+   "size": 2,
+   "label": "n",
+   "platforms": 2
+  },
+  {
+   "id": "BF",
+   "name": "Bitterfeld",
+   "x": 56,
+   "y": 38,
+   "size": 1,
+   "label": "n",
+   "platforms": 2
+  },
+  {
+   "id": "RI",
+   "name": "Riesa",
+   "x": 84,
+   "y": 64,
+   "size": 1,
+   "platforms": 2
+  },
+  {
+   "id": "EW",
+   "name": "Elsterwerda",
+   "x": 108,
+   "y": 44,
+   "size": 1,
+   "label": "n",
+   "platforms": 2
+  }
  ],
  "roads": [
-  {"a": "BE", "b": "LE", "via": [[65, 35]]},
-  {"a": "BE", "b": "DD", "via": [[103, 46]]},
-  {"a": "LE", "b": "DD", "via": [[83, 69]]}
+  {
+   "a": "BE",
+   "b": "LE",
+   "via": [
+    [
+     65,
+     35
+    ]
+   ]
+  },
+  {
+   "a": "BE",
+   "b": "DD",
+   "via": [
+    [
+     103,
+     46
+    ]
+   ]
+  },
+  {
+   "a": "LE",
+   "b": "DD",
+   "via": [
+    [
+     83,
+     69
+    ]
+   ]
+  }
  ],
  "links": [
-  {"a": "BE", "b": "BF", "tracks": 2, "via": [[72, 26]]},
-  {"a": "BF", "b": "LE", "tracks": 2},
-  {"a": "HA", "b": "BF", "tracks": 1, "via": [[38, 39]]},
-  {"a": "HA", "b": "LE", "tracks": 1, "via": [[32, 54]]},
-  {"a": "LE", "b": "RI", "tracks": 2, "via": [[64, 63]]},
-  {"a": "RI", "b": "DD", "tracks": 2, "via": [[104, 69]]},
-  {"a": "BE", "b": "EW", "tracks": 2, "via": [[101, 30]]},
-  {"a": "EW", "b": "DD", "tracks": 2, "via": [[116, 56]]},
-  {"a": "EW", "b": "RI", "tracks": 1, "via": [[95, 54]]}
+  {
+   "a": "BE",
+   "b": "BF",
+   "tracks": 2,
+   "via": [
+    [
+     72,
+     26
+    ]
+   ]
+  },
+  {
+   "a": "BF",
+   "b": "LE",
+   "tracks": 2
+  },
+  {
+   "a": "HA",
+   "b": "BF",
+   "tracks": 1,
+   "via": [
+    [
+     38,
+     39
+    ]
+   ]
+  },
+  {
+   "a": "HA",
+   "b": "LE",
+   "tracks": 1,
+   "via": [
+    [
+     32,
+     54
+    ]
+   ]
+  },
+  {
+   "a": "LE",
+   "b": "RI",
+   "tracks": 2,
+   "via": [
+    [
+     64,
+     63
+    ]
+   ]
+  },
+  {
+   "a": "RI",
+   "b": "DD",
+   "tracks": 2,
+   "via": [
+    [
+     104,
+     69
+    ]
+   ]
+  },
+  {
+   "a": "BE",
+   "b": "EW",
+   "tracks": 2,
+   "via": [
+    [
+     101,
+     30
+    ]
+   ]
+  },
+  {
+   "a": "EW",
+   "b": "DD",
+   "tracks": 2,
+   "via": [
+    [
+     116,
+     56
+    ]
+   ]
+  },
+  {
+   "a": "EW",
+   "b": "RI",
+   "tracks": 1,
+   "via": [
+    [
+     95,
+     54
+    ]
+   ]
+  }
  ],
  "services": [
-  {"id": "ICE 1", "route": ["BE", "BF", "LE"], "trains": 2, "minutes": 60},
-  {"id": "ICE 2", "route": ["BE", "EW", "DD"], "trains": 2, "minutes": 60},
-  {"id": "RE 3", "route": ["LE", "RI", "DD"], "trains": 2, "minutes": 60},
-  {"id": "RB 4", "route": ["HA", "LE"], "trains": 1, "minutes": 30},
-  {"id": "RE 5", "route": ["HA", "LE", "RI", "DD"], "trains": 2, "minutes": 40},
-  {"id": "S 1", "route": ["HA", "LE"], "trains": 1, "minutes": 30}
+  {
+   "id": "ICE 1",
+   "route": [
+    "BE",
+    "BF",
+    "LE"
+   ],
+   "trains": 2,
+   "minutes": 60
+  },
+  {
+   "id": "ICE 2",
+   "route": [
+    "BE",
+    "EW",
+    "DD"
+   ],
+   "trains": 2,
+   "minutes": 60
+  },
+  {
+   "id": "RE 3",
+   "route": [
+    "LE",
+    "RI",
+    "DD"
+   ],
+   "trains": 2,
+   "minutes": 60
+  },
+  {
+   "id": "RB 4",
+   "route": [
+    "HA",
+    "LE"
+   ],
+   "trains": 1,
+   "minutes": 30
+  },
+  {
+   "id": "RE 5",
+   "route": [
+    "HA",
+    "LE",
+    "RI",
+    "DD"
+   ],
+   "trains": 2,
+   "minutes": 40
+  },
+  {
+   "id": "S 1",
+   "route": [
+    "HA",
+    "LE"
+   ],
+   "trains": 1,
+   "minutes": 30
+  }
  ]
 }

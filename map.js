@@ -137,7 +137,7 @@ const MapView = (() => {
       for (let i = 0; i < p.length; i++) {
         const arr = p[i].arr ?? p[i].dep, dep = p[i].dep ?? p[i].arr;
         if (t >= arr && t <= dep) { const q = S(p[i].station); if (q) { const g = i < p.length - 1 ? link(p[i].station, p[i + 1].station) : null; out.push({id: tr.id, lab, x: q.x, y: q.y, ang: g ? pointAt(g.poly, g.L, 0)[2] : 0, at: q.id}); } break; }
-        if (i < p.length - 1) { const a2 = p[i + 1].arr ?? p[i + 1].dep; if (t > dep && t < a2) { const g = link(p[i].station, p[i + 1].station); if (g) { const q = pointAt(g.poly, g.L, (t - dep) / (a2 - dep)); const o = g.tracks >= 2 ? 1.05 : 0; out.push({id: tr.id, lab, x: q[0] - Math.sin(q[2]) * o, y: q[1] + Math.cos(q[2]) * o, ang: q[2], on: key(g.a, g.b)}); /* double track: right-hand track per direction */ } break; } }
+        if (i < p.length - 1) { const a2 = p[i + 1].arr ?? p[i + 1].dep; if (t > dep && t < a2) { const g = link(p[i].station, p[i + 1].station); if (g) { const wt = p[i + 1].wait || 0, run = a2 - wt - dep, q = pointAt(g.poly, g.L, wt ? Math.min(1, (t - dep) / run) * .88 : (t - dep) / (a2 - dep));  /* wait = blocked before a full station */ const o = g.tracks >= 2 ? 1.05 : 0; out.push({id: tr.id, lab, x: q[0] - Math.sin(q[2]) * o, y: q[1] + Math.cos(q[2]) * o, ang: q[2], on: key(g.a, g.b), waiting: wt && t > a2 - wt ? S(p[i + 1].station).id : null}); /* double track: right-hand track per direction */ } break; } }
       }
     }
     return out;
@@ -172,6 +172,28 @@ const MapView = (() => {
     }
     return out;
   }
+  // station capacity: at most `platforms` trains in a station; a train that finds it full waits on the track before it
+  const TURN = 10, cap = id => S(id)?.platforms || 99;
+  function capacity(trs) {
+    const T = trs.map(tr => ({...tr, stops: tr.stops.map(x => ({...x}))})), occ = {}, todo = [];
+    T.forEach((tr, i) => tr.stops.forEach((x, k) => { if (k > 0) todo.push([i, k]); }));
+    while (todo.length) {
+      todo.sort((u, v) => T[u[0]].stops[u[1]].arr - T[v[0]].stops[v[1]].arr); const [i, k] = todo.shift(), p = T[i].stops, x = p[k], id = S(x.station)?.id;
+      const stay = (x.dep ?? x.arr + TURN) - x.arr, iv = occ[id] = occ[id] || []; let a = x.arr;
+      for (let n = 0; n < 50; n++) { const busy = iv.filter(([f, e]) => f <= a && a < e); if (busy.length < cap(id)) break; a = Math.min(...busy.map(b => b[1])); }
+      const w = a - x.arr; if (w > 0) { x.wait = (x.wait || 0) + w; for (let j = k; j < p.length; j++) { p[j].arr += w; if (p[j].dep != null && j > k - 1) p[j].dep += w; } }
+      iv.push([x.arr, x.arr + stay]);
+    }
+    return T;
+  }
+  function inStation(trs, t) { const n = {}, q = {};
+    for (const tr of trs) tr.stops.forEach((x, k) => { if (k === 0) return; const id = S(x.station)?.id; if (x.arr <= t && t < (x.dep ?? x.arr + TURN)) n[id] = (n[id] || 0) + 1; if (x.wait && x.arr - x.wait <= t && t < x.arr) q[id] = (q[id] || 0) + 1; });
+    return {n, q}; }
+  function drawLoad(trs, t) { const {n, q} = inStation(trs, t);
+    for (const sta of stations()) { if (!sta.platforms) continue; const k = n[sta.id] || 0, full = k >= sta.platforms, y = Y(sta.y) + (sta.label === 'n' ? 3.4 : -3.4) * s;
+      chip(`${k}/${sta.platforms}${q[sta.id] ? ' +' + q[sta.id] + ' waiting' : ''}`, X(sta.x) + 5.5 * s, y, px(11, 1.25), full ? C.red : '#123a8a', full ? '#001450' : C.ink, 'left', full ? '#fff' : C.stn); } }
+  // the plan as it runs: solved (or plain) timetable, around disruptions, through station capacity
+  const running = () => { const R = replan(D.solution || D.timetable); R.trains = capacity(R.trains); return R; };
   function drawTrain(tr, col = C.trn, label = true) {
     const L = 5.6 * s, hgt = 2.1 * s; ctx.save(); ctx.translate(X(tr.x), Y(tr.y)); const flip = Math.cos(tr.ang) < 0; ctx.rotate(tr.ang);
     ctx.beginPath(); ctx.roundRect(-L / 2, -hgt / 2, L, hgt, hgt / 2); ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 10; ctx.fill(); ctx.shadowBlur = 0;
@@ -185,7 +207,7 @@ const MapView = (() => {
 
   // ------------------------------------------------------------ lenses
   const LENS = {
-    world(t) { drawTracks(); drawStations(); (D.solution ? trainsFrom(D.solution, t) : trains(t)).forEach(tr => drawTrain(tr));  /* solved timetable if there is one */ if (D.timetable || st.routes.length) clock(t);
+    world(t) { drawTracks(); drawStations(); if (D.timetable) { const R = running(); trainsFrom({trains: R.trains}, t).forEach(tr => drawTrain(tr, tr.waiting || R.detoured.has(tr.id) ? C.red : C.trn)); drawLoad(R.trains, t); } else trains(t).forEach(tr => drawTrain(tr));  /* solved timetable + disruptions + station capacity */ if (D.timetable || st.routes.length) clock(t);
       if (!stations().length && !Object.keys(D.world?.terrain || {}).length) txt('an empty world', W / 2, H / 2, px(18, 2.2), 'rgba(207,227,232,.35)', 'center', 400, false); },
 
     tokens() {
@@ -260,9 +282,9 @@ const MapView = (() => {
 
     // disruptions: a button on every line (click = block it) and a switch: cancel or detour
     disrupt(t) {
-      st.hits = []; const R = replan(D.timetable);
+      st.hits = []; const R = running();
       drawTracks(.5); for (const k of st.dis) if (geo[k]) stroke(geo[k].poly, C.red, px(3, .6), [8, 6]);
-      drawStations(.9); trainsFrom({trains: R.trains}, t).forEach(tr => drawTrain(tr, R.detoured.has(tr.id) ? C.red : C.trn));
+      drawStations(.9); trainsFrom({trains: R.trains}, t).forEach(tr => drawTrain(tr, tr.waiting || R.detoured.has(tr.id) ? C.red : C.trn)); drawLoad(R.trains, t);
       for (const [k, g] of Object.entries(geo)) { const m = pointAt(g.poly, g.L, .5), on = st.dis.has(k), x = X(m[0]), y = Y(m[1]);
         ctx.beginPath(); ctx.arc(x, y, 1.6 * s, 0, 6.3); ctx.fillStyle = on ? C.red : 'rgba(0,14,58,.9)'; ctx.fill(); ctx.strokeStyle = on ? '#fff' : C.red; ctx.lineWidth = 2; ctx.stroke();
         txt(on ? '✕' : '!', x, y + 1, 1.8 * s, on ? '#001450' : C.red, 'center', 600, false); st.hits.push({x, y, r: 2.2 * s, k}); }

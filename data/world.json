@@ -23,5 +23,9 @@
   {"a": "BE", "b": "DD", "tracks": 2, "via": [[110, 41]]},
   {"a": "LE", "b": "DD", "tracks": 2, "via": [[84, 61]]}
  ],
- "services": []
+ "services": [
+  {"id": "ICE 1", "route": ["BE", "LE"], "trains": 2, "minutes": 60},
+  {"id": "ICE 2", "route": ["BE", "DD"], "trains": 2, "minutes": 60},
+  {"id": "RE 3", "route": ["LE", "DD"], "trains": 2, "minutes": 60}
+ ]
 }

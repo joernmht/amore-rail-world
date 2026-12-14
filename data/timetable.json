@@ -1,0 +1,256 @@
+{
+ "trains": [
+  {
+   "id": "ICE 1-1",
+   "service": "ICE 1",
+   "stops": [
+    {
+     "station": "BE",
+     "dep": 360
+    },
+    {
+     "station": "LE",
+     "arr": 382
+    }
+   ]
+  },
+  {
+   "id": "ICE 1-2",
+   "service": "ICE 1",
+   "stops": [
+    {
+     "station": "BE",
+     "dep": 420
+    },
+    {
+     "station": "LE",
+     "arr": 442
+    }
+   ]
+  },
+  {
+   "id": "ICE 1-3",
+   "service": "ICE 1",
+   "stops": [
+    {
+     "station": "BE",
+     "dep": 480
+    },
+    {
+     "station": "LE",
+     "arr": 502
+    }
+   ]
+  },
+  {
+   "id": "ICE 1-4",
+   "service": "ICE 1",
+   "stops": [
+    {
+     "station": "LE",
+     "dep": 365
+    },
+    {
+     "station": "BE",
+     "arr": 387
+    }
+   ]
+  },
+  {
+   "id": "ICE 1-5",
+   "service": "ICE 1",
+   "stops": [
+    {
+     "station": "LE",
+     "dep": 425
+    },
+    {
+     "station": "BE",
+     "arr": 447
+    }
+   ]
+  },
+  {
+   "id": "ICE 1-6",
+   "service": "ICE 1",
+   "stops": [
+    {
+     "station": "LE",
+     "dep": 485
+    },
+    {
+     "station": "BE",
+     "arr": 507
+    }
+   ]
+  },
+  {
+   "id": "ICE 2-1",
+   "service": "ICE 2",
+   "stops": [
+    {
+     "station": "BE",
+     "dep": 375
+    },
+    {
+     "station": "DD",
+     "arr": 395
+    }
+   ]
+  },
+  {
+   "id": "ICE 2-2",
+   "service": "ICE 2",
+   "stops": [
+    {
+     "station": "BE",
+     "dep": 435
+    },
+    {
+     "station": "DD",
+     "arr": 455
+    }
+   ]
+  },
+  {
+   "id": "ICE 2-3",
+   "service": "ICE 2",
+   "stops": [
+    {
+     "station": "BE",
+     "dep": 495
+    },
+    {
+     "station": "DD",
+     "arr": 515
+    }
+   ]
+  },
+  {
+   "id": "ICE 2-4",
+   "service": "ICE 2",
+   "stops": [
+    {
+     "station": "DD",
+     "dep": 380
+    },
+    {
+     "station": "BE",
+     "arr": 400
+    }
+   ]
+  },
+  {
+   "id": "ICE 2-5",
+   "service": "ICE 2",
+   "stops": [
+    {
+     "station": "DD",
+     "dep": 440
+    },
+    {
+     "station": "BE",
+     "arr": 460
+    }
+   ]
+  },
+  {
+   "id": "ICE 2-6",
+   "service": "ICE 2",
+   "stops": [
+    {
+     "station": "DD",
+     "dep": 500
+    },
+    {
+     "station": "BE",
+     "arr": 520
+    }
+   ]
+  },
+  {
+   "id": "RE 3-1",
+   "service": "RE 3",
+   "stops": [
+    {
+     "station": "LE",
+     "dep": 390
+    },
+    {
+     "station": "DD",
+     "arr": 416
+    }
+   ]
+  },
+  {
+   "id": "RE 3-2",
+   "service": "RE 3",
+   "stops": [
+    {
+     "station": "LE",
+     "dep": 450
+    },
+    {
+     "station": "DD",
+     "arr": 476
+    }
+   ]
+  },
+  {
+   "id": "RE 3-3",
+   "service": "RE 3",
+   "stops": [
+    {
+     "station": "LE",
+     "dep": 510
+    },
+    {
+     "station": "DD",
+     "arr": 536
+    }
+   ]
+  },
+  {
+   "id": "RE 3-4",
+   "service": "RE 3",
+   "stops": [
+    {
+     "station": "DD",
+     "dep": 395
+    },
+    {
+     "station": "LE",
+     "arr": 421
+    }
+   ]
+  },
+  {
+   "id": "RE 3-5",
+   "service": "RE 3",
+   "stops": [
+    {
+     "station": "DD",
+     "dep": 455
+    },
+    {
+     "station": "LE",
+     "arr": 481
+    }
+   ]
+  },
+  {
+   "id": "RE 3-6",
+   "service": "RE 3",
+   "stops": [
+    {
+     "station": "DD",
+     "dep": 515
+    },
+    {
+     "station": "LE",
+     "arr": 541
+    }
+   ]
+  }
+ ]
+}

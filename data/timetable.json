@@ -9,8 +9,13 @@
      "dep": 360
     },
     {
+     "station": "BF",
+     "arr": 374,
+     "dep": 376
+    },
+    {
      "station": "LE",
-     "arr": 382
+     "arr": 385
     }
    ]
   },
@@ -23,8 +28,13 @@
      "dep": 420
     },
     {
+     "station": "BF",
+     "arr": 434,
+     "dep": 436
+    },
+    {
      "station": "LE",
-     "arr": 442
+     "arr": 445
     }
    ]
   },
@@ -37,8 +47,13 @@
      "dep": 480
     },
     {
+     "station": "BF",
+     "arr": 494,
+     "dep": 496
+    },
+    {
      "station": "LE",
-     "arr": 502
+     "arr": 505
     }
    ]
   },
@@ -51,8 +66,13 @@
      "dep": 365
     },
     {
+     "station": "BF",
+     "arr": 374,
+     "dep": 376
+    },
+    {
      "station": "BE",
-     "arr": 387
+     "arr": 390
     }
    ]
   },
@@ -65,8 +85,13 @@
      "dep": 425
     },
     {
+     "station": "BF",
+     "arr": 434,
+     "dep": 436
+    },
+    {
      "station": "BE",
-     "arr": 447
+     "arr": 450
     }
    ]
   },
@@ -79,8 +104,13 @@
      "dep": 485
     },
     {
+     "station": "BF",
+     "arr": 494,
+     "dep": 496
+    },
+    {
      "station": "BE",
-     "arr": 507
+     "arr": 510
     }
    ]
   },
@@ -93,8 +123,13 @@
      "dep": 375
     },
     {
+     "station": "EW",
+     "arr": 386,
+     "dep": 388
+    },
+    {
      "station": "DD",
-     "arr": 395
+     "arr": 398
     }
    ]
   },
@@ -107,8 +142,13 @@
      "dep": 435
     },
     {
+     "station": "EW",
+     "arr": 446,
+     "dep": 448
+    },
+    {
      "station": "DD",
-     "arr": 455
+     "arr": 458
     }
    ]
   },
@@ -121,8 +161,13 @@
      "dep": 495
     },
     {
+     "station": "EW",
+     "arr": 506,
+     "dep": 508
+    },
+    {
      "station": "DD",
-     "arr": 515
+     "arr": 518
     }
    ]
   },
@@ -135,8 +180,13 @@
      "dep": 380
     },
     {
+     "station": "EW",
+     "arr": 390,
+     "dep": 392
+    },
+    {
      "station": "BE",
-     "arr": 400
+     "arr": 403
     }
    ]
   },
@@ -149,8 +199,13 @@
      "dep": 440
     },
     {
+     "station": "EW",
+     "arr": 450,
+     "dep": 452
+    },
+    {
      "station": "BE",
-     "arr": 460
+     "arr": 463
     }
    ]
   },
@@ -163,8 +218,13 @@
      "dep": 500
     },
     {
+     "station": "EW",
+     "arr": 510,
+     "dep": 512
+    },
+    {
      "station": "BE",
-     "arr": 520
+     "arr": 523
     }
    ]
   },
@@ -177,8 +237,13 @@
      "dep": 390
     },
     {
+     "station": "RI",
+     "arr": 404,
+     "dep": 406
+    },
+    {
      "station": "DD",
-     "arr": 416
+     "arr": 419
     }
    ]
   },
@@ -191,8 +256,13 @@
      "dep": 450
     },
     {
+     "station": "RI",
+     "arr": 464,
+     "dep": 466
+    },
+    {
      "station": "DD",
-     "arr": 476
+     "arr": 479
     }
    ]
   },
@@ -205,8 +275,13 @@
      "dep": 510
     },
     {
+     "station": "RI",
+     "arr": 524,
+     "dep": 526
+    },
+    {
      "station": "DD",
-     "arr": 536
+     "arr": 539
     }
    ]
   },
@@ -219,8 +294,13 @@
      "dep": 395
     },
     {
+     "station": "RI",
+     "arr": 408,
+     "dep": 410
+    },
+    {
      "station": "LE",
-     "arr": 421
+     "arr": 424
     }
    ]
   },
@@ -233,8 +313,13 @@
      "dep": 455
     },
     {
+     "station": "RI",
+     "arr": 468,
+     "dep": 470
+    },
+    {
      "station": "LE",
-     "arr": 481
+     "arr": 484
     }
    ]
   },
@@ -247,8 +332,13 @@
      "dep": 515
     },
     {
+     "station": "RI",
+     "arr": 528,
+     "dep": 530
+    },
+    {
      "station": "LE",
-     "arr": 541
+     "arr": 544
     }
    ]
   },
@@ -350,8 +440,13 @@
      "dep": 382
     },
     {
+     "station": "RI",
+     "arr": 396,
+     "dep": 398
+    },
+    {
      "station": "DD",
-     "arr": 408
+     "arr": 411
     }
    ]
   },
@@ -369,8 +464,13 @@
      "dep": 442
     },
     {
+     "station": "RI",
+     "arr": 456,
+     "dep": 458
+    },
+    {
      "station": "DD",
-     "arr": 468
+     "arr": 471
     }
    ]
   },
@@ -388,8 +488,13 @@
      "dep": 502
     },
     {
+     "station": "RI",
+     "arr": 516,
+     "dep": 518
+    },
+    {
      "station": "DD",
-     "arr": 528
+     "arr": 531
     }
    ]
   },
@@ -402,13 +507,18 @@
      "dep": 415
     },
     {
+     "station": "RI",
+     "arr": 428,
+     "dep": 430
+    },
+    {
      "station": "LE",
-     "arr": 441,
-     "dep": 443
+     "arr": 444,
+     "dep": 446
     },
     {
      "station": "HA",
-     "arr": 453
+     "arr": 456
     }
    ]
   },
@@ -421,13 +531,18 @@
      "dep": 475
     },
     {
+     "station": "RI",
+     "arr": 488,
+     "dep": 490
+    },
+    {
      "station": "LE",
-     "arr": 501,
-     "dep": 503
+     "arr": 504,
+     "dep": 506
     },
     {
      "station": "HA",
-     "arr": 513
+     "arr": 516
     }
    ]
   },
@@ -440,13 +555,18 @@
      "dep": 535
     },
     {
+     "station": "RI",
+     "arr": 548,
+     "dep": 550
+    },
+    {
      "station": "LE",
-     "arr": 561,
-     "dep": 563
+     "arr": 564,
+     "dep": 566
     },
     {
      "station": "HA",
-     "arr": 573
+     "arr": 576
     }
    ]
   },

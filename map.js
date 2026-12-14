@@ -262,7 +262,7 @@ const MapView = (() => {
     disrupt(t) {
       st.hits = []; const R = replan(D.timetable);
       drawTracks(.5); for (const k of st.dis) if (geo[k]) stroke(geo[k].poly, C.red, px(3, .6), [8, 6]);
-      drawStations(.9); trainsFrom({trains: R.trains}, t).forEach(tr => drawTrain(tr, R.detoured.has(tr.id) ? C.vio : C.trn));
+      drawStations(.9); trainsFrom({trains: R.trains}, t).forEach(tr => drawTrain(tr, R.detoured.has(tr.id) ? C.red : C.trn));
       for (const [k, g] of Object.entries(geo)) { const m = pointAt(g.poly, g.L, .5), on = st.dis.has(k), x = X(m[0]), y = Y(m[1]);
         ctx.beginPath(); ctx.arc(x, y, 1.6 * s, 0, 6.3); ctx.fillStyle = on ? C.red : 'rgba(0,14,58,.9)'; ctx.fill(); ctx.strokeStyle = on ? '#fff' : C.red; ctx.lineWidth = 2; ctx.stroke();
         txt(on ? '✕' : '!', x, y + 1, 1.8 * s, on ? '#001450' : C.red, 'center', 600, false); st.hits.push({x, y, r: 2.2 * s, k}); }
@@ -270,7 +270,7 @@ const MapView = (() => {
       const pol = st.policy === 'detour' ? 'on disruption: DETOUR' : 'on disruption: CANCEL', y0 = H - 3.2 * s - 30;
       ctx.font = `600 ${px(14, 1.5)}px ${FONT}`; const pw = ctx.measureText(pol).width + px(14, 1.5) * 1.1;
       bottomChips([[pol, st.policy === 'detour' ? C.vio : C.red, '#001450'], [`${st.dis.size} line${st.dis.size === 1 ? '' : 's'} blocked`, '#123a8a', C.ink, C.red],
-        [`${R.cancelled.length} cancelled`, R.cancelled.length ? C.red : '#123a8a', R.cancelled.length ? '#001450' : C.ink], [`${R.detoured.size} detoured · +${R.extra} min`, '#123a8a', C.ink, C.vio]]);
+        [`${R.cancelled.length} cancelled`, R.cancelled.length ? C.red : '#123a8a', R.cancelled.length ? '#001450' : C.ink], [`${R.detoured.size} detoured · +${R.extra} min`, '#123a8a', C.ink, C.red]]);
       st.hits.push({x0: 22, y0: y0 - px(14, 1.5), x1: 22 + pw, y1: y0 + px(14, 1.5), policy: true}); clock(t);
     },
 

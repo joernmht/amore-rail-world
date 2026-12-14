@@ -13,6 +13,15 @@
   {"id": "LE", "name": "Leipzig", "x": 45, "y": 60, "size": 3},
   {"id": "DD", "name": "Dresden", "x": 122, "y": 68, "size": 3}
  ],
- "links": [],
+ "roads": [
+  {"a": "BE", "b": "LE", "via": [[65, 35]]},
+  {"a": "BE", "b": "DD", "via": [[103, 46]]},
+  {"a": "LE", "b": "DD", "via": [[83, 69]]}
+ ],
+ "links": [
+  {"a": "BE", "b": "LE", "tracks": 2, "via": [[71, 41]]},
+  {"a": "BE", "b": "DD", "tracks": 2, "via": [[110, 41]]},
+  {"a": "LE", "b": "DD", "tracks": 2, "via": [[84, 61]]}
+ ],
  "services": []
 }

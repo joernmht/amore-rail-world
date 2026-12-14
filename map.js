@@ -93,6 +93,9 @@ const MapView = (() => {
     if (T.river) { const p = spline(T.river, 14); const dr = (col, lw) => { c.beginPath(); p.forEach((q, i) => i ? c.lineTo(X(q[0]), Y(q[1])) : c.moveTo(X(q[0]), Y(q[1]))); c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(); };
       dr('rgba(40,110,220,.35)', 3.6 * s); dr('#0d3f9e', 2.9 * s); dr('rgba(120,180,255,.10)', 1.1 * s); }
     for (const l of T.lakes || []) { c.beginPath(); c.ellipse(X(l.x), Y(l.y), l.rx * s, l.ry * s, .15, 0, 6.3); c.fillStyle = '#0d3f9e'; c.fill(); c.strokeStyle = 'rgba(40,110,220,.5)'; c.lineWidth = 2; c.stroke(); }
+    for (const r of D.world?.roads || []) { const a = S(r.a), b = S(r.b); if (!a || !b) continue; const p = spline([[a.x, a.y], ...(r.via || []), [b.x, b.y]]);
+      const dr = (col, lw) => { c.beginPath(); p.forEach((q, i) => i ? c.lineTo(X(q[0]), Y(q[1])) : c.moveTo(X(q[0]), Y(q[1]))); c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(); };
+      dr('rgba(0,10,40,.8)', 1.3 * s); dr('rgba(235,200,130,.55)', .8 * s); }  // roads (motorways): sand-coloured
     for (const t of T.towns || []) town(c, t.x, t.y, t.size || 1, hash('t' + t.x + t.y));
     for (const t of stations()) if (!(T.towns || []).some(q => Math.hypot(q.x - t.x, q.y - t.y) < 6)) town(c, t.x, t.y + (t.label === 'n' ? 3 : -3), t.size || 1, hash(t.id));
     for (const t of freeTowns()) { c.beginPath(); c.arc(X(t.x), Y(t.y), 5.2 * s, 0, 6.3); c.setLineDash([6, 7]); c.strokeStyle = 'rgba(240,146,46,.55)'; c.lineWidth = 1.5; c.stroke(); c.setLineDash([]); }

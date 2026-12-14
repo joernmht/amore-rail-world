@@ -217,7 +217,7 @@ const MapView = (() => {
       bottomChips(list); clock(t);
     },
 
-    // travel demand: one curved band per direction, width = trips per day, dots = travellers
+    // travel demand: one curved band per direction, width = trips per day (static: no transport yet)
     demand() {
       drawTracks(.25); const od = D.demand?.od || [], mx = Math.max(1, ...od.map(o => o.trips)), el = (performance.now() - st.t0) / 1000;
       let tot = 0;
@@ -225,7 +225,6 @@ const MapView = (() => {
         const dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1, bend = l * .12, m = [(a.x + b.x) / 2 - dy / l * bend, (a.y + b.y) / 2 + dx / l * bend];
         const poly = spline([[a.x, a.y], m, [b.x, b.y]]), L = lengths(poly), w = 2 + 9 * s * o.trips / mx;
         stroke(poly, 'rgba(169,139,240,.55)', w);
-        const n = Math.max(2, Math.round(10 * o.trips / mx)); for (let k = 0; k < n; k++) { const q = pointAt(poly, L, ((el * .12 + k / n) % 1)); ctx.beginPath(); ctx.arc(X(q[0]), Y(q[1]), .5 * s, 0, 6.3); ctx.fillStyle = '#fff'; ctx.fill(); }
         const c = pointAt(poly, L, .5); chip(o.trips.toLocaleString('en'), X(c[0]), Y(c[1]), px(12, 1.4), C.vio, '#001450'); }
       drawStations();
       title('Demand', 'people who want to travel between the towns, per day and direction');

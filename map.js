@@ -109,7 +109,7 @@ const MapView = (() => {
       if (only && !only(g)) continue;
       const f = freshK('l:' + key(g.a, g.b) + ':' + g.tracks); if (f) stroke(g.poly, `rgba(240,146,46,${.55 * f})`, 2.2 * s);
       ctx.globalAlpha = alpha;
-      if (g.tracks >= 2) { stroke(offset(g.poly, .55), C.trk, px(1.6, .3)); stroke(offset(g.poly, -.55), C.trk, px(1.6, .3)); } else stroke(g.poly, C.trk, px(1.8, .34));
+      if (g.tracks >= 2) { stroke(offset(g.poly, 1.05), C.trk, px(1.6, .3)); stroke(offset(g.poly, -1.05), C.trk, px(1.6, .3)); } else stroke(g.poly, C.trk, px(1.8, .34));
       ctx.globalAlpha = 1;
     }
   }
@@ -137,7 +137,7 @@ const MapView = (() => {
       for (let i = 0; i < p.length; i++) {
         const arr = p[i].arr ?? p[i].dep, dep = p[i].dep ?? p[i].arr;
         if (t >= arr && t <= dep) { const q = S(p[i].station); if (q) { const g = i < p.length - 1 ? link(p[i].station, p[i + 1].station) : null; out.push({id: tr.id, lab, x: q.x, y: q.y, ang: g ? pointAt(g.poly, g.L, 0)[2] : 0, at: q.id}); } break; }
-        if (i < p.length - 1) { const a2 = p[i + 1].arr ?? p[i + 1].dep; if (t > dep && t < a2) { const g = link(p[i].station, p[i + 1].station); if (g) { const q = pointAt(g.poly, g.L, (t - dep) / (a2 - dep)); out.push({id: tr.id, lab, x: q[0], y: q[1], ang: q[2], on: key(g.a, g.b)}); } break; } }
+        if (i < p.length - 1) { const a2 = p[i + 1].arr ?? p[i + 1].dep; if (t > dep && t < a2) { const g = link(p[i].station, p[i + 1].station); if (g) { const q = pointAt(g.poly, g.L, (t - dep) / (a2 - dep)); const o = g.tracks >= 2 ? 1.05 : 0; out.push({id: tr.id, lab, x: q[0] - Math.sin(q[2]) * o, y: q[1] + Math.cos(q[2]) * o, ang: q[2], on: key(g.a, g.b)}); /* double track: right-hand track per direction */ } break; } }
       }
     }
     return out;

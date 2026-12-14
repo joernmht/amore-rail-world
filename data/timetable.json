@@ -251,6 +251,90 @@
      "arr": 541
     }
    ]
+  },
+  {
+   "id": "RB 4-1",
+   "service": "RB 4",
+   "stops": [
+    {
+     "station": "HA",
+     "dep": 400
+    },
+    {
+     "station": "LE",
+     "arr": 410
+    }
+   ]
+  },
+  {
+   "id": "RB 4-2",
+   "service": "RB 4",
+   "stops": [
+    {
+     "station": "HA",
+     "dep": 460
+    },
+    {
+     "station": "LE",
+     "arr": 470
+    }
+   ]
+  },
+  {
+   "id": "RB 4-3",
+   "service": "RB 4",
+   "stops": [
+    {
+     "station": "HA",
+     "dep": 520
+    },
+    {
+     "station": "LE",
+     "arr": 530
+    }
+   ]
+  },
+  {
+   "id": "RB 4-4",
+   "service": "RB 4",
+   "stops": [
+    {
+     "station": "LE",
+     "dep": 415
+    },
+    {
+     "station": "HA",
+     "arr": 425
+    }
+   ]
+  },
+  {
+   "id": "RB 4-5",
+   "service": "RB 4",
+   "stops": [
+    {
+     "station": "LE",
+     "dep": 475
+    },
+    {
+     "station": "HA",
+     "arr": 485
+    }
+   ]
+  },
+  {
+   "id": "RB 4-6",
+   "service": "RB 4",
+   "stops": [
+    {
+     "station": "LE",
+     "dep": 535
+    },
+    {
+     "station": "HA",
+     "arr": 545
+    }
+   ]
   }
  ]
 }

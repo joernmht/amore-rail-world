@@ -1,31 +1,179 @@
 {
  "name": "Our rail world",
- "size": [160, 90],
+ "size": [
+  160,
+  90
+ ],
  "terrain": {
   "towns": [
-   {"x": 92, "y": 18, "size": 4},
-   {"x": 45, "y": 60, "size": 3},
-   {"x": 122, "y": 68, "size": 3}
+   {
+    "x": 92,
+    "y": 18,
+    "size": 4
+   },
+   {
+    "x": 45,
+    "y": 60,
+    "size": 3
+   },
+   {
+    "x": 122,
+    "y": 68,
+    "size": 3
+   },
+   {
+    "x": 20,
+    "y": 44,
+    "size": 2
+   }
   ]
  },
  "stations": [
-  {"id": "BE", "name": "Berlin", "x": 92, "y": 18, "size": 4, "label": "n"},
-  {"id": "LE", "name": "Leipzig", "x": 45, "y": 60, "size": 3},
-  {"id": "DD", "name": "Dresden", "x": 122, "y": 68, "size": 3}
+  {
+   "id": "BE",
+   "name": "Berlin",
+   "x": 92,
+   "y": 18,
+   "size": 4,
+   "label": "n"
+  },
+  {
+   "id": "LE",
+   "name": "Leipzig",
+   "x": 45,
+   "y": 60,
+   "size": 3
+  },
+  {
+   "id": "DD",
+   "name": "Dresden",
+   "x": 122,
+   "y": 68,
+   "size": 3
+  },
+  {
+   "id": "HA",
+   "name": "Halle",
+   "x": 20,
+   "y": 44,
+   "size": 2,
+   "label": "n"
+  }
  ],
  "roads": [
-  {"a": "BE", "b": "LE", "via": [[65, 35]]},
-  {"a": "BE", "b": "DD", "via": [[103, 46]]},
-  {"a": "LE", "b": "DD", "via": [[83, 69]]}
+  {
+   "a": "BE",
+   "b": "LE",
+   "via": [
+    [
+     65,
+     35
+    ]
+   ]
+  },
+  {
+   "a": "BE",
+   "b": "DD",
+   "via": [
+    [
+     103,
+     46
+    ]
+   ]
+  },
+  {
+   "a": "LE",
+   "b": "DD",
+   "via": [
+    [
+     83,
+     69
+    ]
+   ]
+  }
  ],
  "links": [
-  {"a": "BE", "b": "LE", "tracks": 2, "via": [[71, 41]]},
-  {"a": "BE", "b": "DD", "tracks": 2, "via": [[110, 41]]},
-  {"a": "LE", "b": "DD", "tracks": 2, "via": [[84, 61]]}
+  {
+   "a": "BE",
+   "b": "LE",
+   "tracks": 2,
+   "via": [
+    [
+     71,
+     41
+    ]
+   ]
+  },
+  {
+   "a": "BE",
+   "b": "DD",
+   "tracks": 2,
+   "via": [
+    [
+     110,
+     41
+    ]
+   ]
+  },
+  {
+   "a": "LE",
+   "b": "DD",
+   "tracks": 2,
+   "via": [
+    [
+     84,
+     61
+    ]
+   ]
+  },
+  {
+   "a": "HA",
+   "b": "LE",
+   "tracks": 1,
+   "via": [
+    [
+     32,
+     54
+    ]
+   ]
+  }
  ],
  "services": [
-  {"id": "ICE 1", "route": ["BE", "LE"], "trains": 2, "minutes": 60},
-  {"id": "ICE 2", "route": ["BE", "DD"], "trains": 2, "minutes": 60},
-  {"id": "RE 3", "route": ["LE", "DD"], "trains": 2, "minutes": 60}
+  {
+   "id": "ICE 1",
+   "route": [
+    "BE",
+    "LE"
+   ],
+   "trains": 2,
+   "minutes": 60
+  },
+  {
+   "id": "ICE 2",
+   "route": [
+    "BE",
+    "DD"
+   ],
+   "trains": 2,
+   "minutes": 60
+  },
+  {
+   "id": "RE 3",
+   "route": [
+    "LE",
+    "DD"
+   ],
+   "trains": 2,
+   "minutes": 60
+  },
+  {
+   "id": "RB 4",
+   "route": [
+    "HA",
+    "LE"
+   ],
+   "trains": 1,
+   "minutes": 30
+  }
  ]
 }

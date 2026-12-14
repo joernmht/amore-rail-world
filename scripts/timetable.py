@@ -11,13 +11,13 @@ def run_min(a, b):
     return math.ceil(sum(math.dist(p, q) for p, q in zip(pts, pts[1:])) / 3)
 
 # service, from, to, minute past the hour (each direction)
-LINES = [("ICE 1", "BE", "LE", 0), ("ICE 2", "BE", "DD", 15), ("RE 3", "LE", "DD", 30)]
+LINES = [("ICE 1", "BE", "LE", 0, 5), ("ICE 2", "BE", "DD", 15, 5), ("RE 3", "LE", "DD", 30, 5), ("RB 4", "HA", "LE", 40, 15)]  # last: return leaves this much later (single track: after the first has arrived)
 trains = []
-for sv, a, b, m in LINES:
+for sv, a, b, m, back in LINES:
     r = run_min(a, b)
     for k, (o, d) in enumerate([(a, b), (b, a)]):
         for h in range(6, 9):
-            dep = h * 60 + m + 5 * k   # the return direction leaves 5 min later
+            dep = h * 60 + m + back * k
             trains.append({"id": f"{sv}-{len([t for t in trains if t['service'] == sv]) + 1}", "service": sv,
                            "stops": [{"station": o, "dep": dep}, {"station": d, "arr": dep + r}]})
     print(sv, a, "-", b, r, "min")

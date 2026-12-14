@@ -6,6 +6,7 @@
  ],
  "terrain": {
   "towns": [
+   {"x": 142, "y": 36, "size": 2},
    {"x": 68, "y": 84, "size": 2},
    {"x": 30, "y": 16, "size": 2},
    {
@@ -107,7 +108,8 @@
    "platforms": 2
   },
   {"id": "MD", "name": "Magdeburg", "x": 30, "y": 16, "size": 2, "label": "n", "platforms": 3},
-  {"id": "CH", "name": "Chemnitz", "x": 68, "y": 84, "size": 2, "label": "n", "platforms": 3}
+  {"id": "CH", "name": "Chemnitz", "x": 68, "y": 84, "size": 2, "label": "n", "platforms": 3},
+  {"id": "CB", "name": "Cottbus", "x": 142, "y": 36, "size": 2, "label": "n", "platforms": 2}
  ],
  "roads": [
   {
@@ -142,6 +144,8 @@
   }
  ],
  "links": [
+  {"a": "BE", "b": "CB", "tracks": 2, "via": [[120, 24]]},
+  {"a": "CB", "b": "DD", "tracks": 1, "via": [[138, 54]]},
   {"a": "LE", "b": "CH", "tracks": 2, "via": [[52, 76]]},
   {"a": "CH", "b": "DD", "tracks": 2, "via": [[98, 82]]},
   {"a": "MD", "b": "BE", "tracks": 2, "via": [[60, 11]]},
@@ -241,6 +245,8 @@
   }
  ],
  "services": [
+  {"id": "RE 10", "route": ["BE", "CB"], "trains": 2, "minutes": 40},
+  {"id": "RB 11", "route": ["CB", "DD"], "trains": 1, "minutes": 40},
   {"id": "RE 8", "route": ["LE", "CH"], "trains": 2, "minutes": 40},
   {"id": "RB 9", "route": ["CH", "DD"], "trains": 2, "minutes": 40},
   {"id": "RE 6", "route": ["MD", "BE"], "trains": 2, "minutes": 60},

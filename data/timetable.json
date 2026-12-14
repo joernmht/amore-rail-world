@@ -1,6 +1,174 @@
 {
  "trains": [
   {
+   "id": "RE 10-1",
+   "service": "RE 10",
+   "stops": [
+    {
+     "station": "BE",
+     "dep": 395
+    },
+    {
+     "station": "CB",
+     "arr": 413
+    }
+   ]
+  },
+  {
+   "id": "RE 10-2",
+   "service": "RE 10",
+   "stops": [
+    {
+     "station": "BE",
+     "dep": 455
+    },
+    {
+     "station": "CB",
+     "arr": 473
+    }
+   ]
+  },
+  {
+   "id": "RE 10-3",
+   "service": "RE 10",
+   "stops": [
+    {
+     "station": "BE",
+     "dep": 515
+    },
+    {
+     "station": "CB",
+     "arr": 533
+    }
+   ]
+  },
+  {
+   "id": "RE 10-4",
+   "service": "RE 10",
+   "stops": [
+    {
+     "station": "CB",
+     "dep": 400
+    },
+    {
+     "station": "BE",
+     "arr": 418
+    }
+   ]
+  },
+  {
+   "id": "RE 10-5",
+   "service": "RE 10",
+   "stops": [
+    {
+     "station": "CB",
+     "dep": 460
+    },
+    {
+     "station": "BE",
+     "arr": 478
+    }
+   ]
+  },
+  {
+   "id": "RE 10-6",
+   "service": "RE 10",
+   "stops": [
+    {
+     "station": "CB",
+     "dep": 520
+    },
+    {
+     "station": "BE",
+     "arr": 538
+    }
+   ]
+  },
+  {
+   "id": "RB 11-1",
+   "service": "RB 11",
+   "stops": [
+    {
+     "station": "CB",
+     "dep": 360
+    },
+    {
+     "station": "DD",
+     "arr": 374
+    }
+   ]
+  },
+  {
+   "id": "RB 11-2",
+   "service": "RB 11",
+   "stops": [
+    {
+     "station": "CB",
+     "dep": 420
+    },
+    {
+     "station": "DD",
+     "arr": 434
+    }
+   ]
+  },
+  {
+   "id": "RB 11-3",
+   "service": "RB 11",
+   "stops": [
+    {
+     "station": "CB",
+     "dep": 480
+    },
+    {
+     "station": "DD",
+     "arr": 494
+    }
+   ]
+  },
+  {
+   "id": "RB 11-4",
+   "service": "RB 11",
+   "stops": [
+    {
+     "station": "DD",
+     "dep": 390
+    },
+    {
+     "station": "CB",
+     "arr": 404
+    }
+   ]
+  },
+  {
+   "id": "RB 11-5",
+   "service": "RB 11",
+   "stops": [
+    {
+     "station": "DD",
+     "dep": 450
+    },
+    {
+     "station": "CB",
+     "arr": 464
+    }
+   ]
+  },
+  {
+   "id": "RB 11-6",
+   "service": "RB 11",
+   "stops": [
+    {
+     "station": "DD",
+     "dep": 510
+    },
+    {
+     "station": "CB",
+     "arr": 524
+    }
+   ]
+  },
+  {
    "id": "RE 8-1",
    "service": "RE 8",
    "stops": [

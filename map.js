@@ -207,6 +207,14 @@ const MapView = (() => {
     return {delay, cancel, detour, total: delay + cancel + detour, cur: c.currency || '€'};
   }
   const costChip = R => { const k = costOf(R); return k ? [[`cost ${k.cur} ${Math.round(k.total).toLocaleString('en')}`, C.trn, '#001450'], [`delay ${Math.round(k.delay).toLocaleString('en')} · cancel ${k.cancel.toLocaleString('en')} · detour ${k.detour.toLocaleString('en')}`, '#123a8a', C.ink, C.trn]] : []; };
+  // delay of each train right now: at its next stop, running plan vs timetable; a chip on top of the train
+  function delayNow(tr, t) { const ref = D.timetable?.trains.find(x => x.id === tr.id); if (!ref) return 0;
+    const nx = tr.stops.find((x, k) => k > 0 && x.arr >= t && ref.stops.some(r => r.station === x.station)) || tr.stops[tr.stops.length - 1], r = ref.stops.find(x => x.station === nx.station);
+    return r ? Math.max(0, (nx.arr ?? nx.dep) - (r.arr ?? r.dep)) : 0; }
+  function drawDelays(R, on, t) { let sum = 0;
+    for (const x of on) { const tr = R.trains.find(y => y.id === x.id); if (!tr) continue; const d = delayNow(tr, t); sum += d;
+      if (d >= 1) chip(`+${Math.round(d)}`, X(x.x), Y(x.y) - 2.6 * s, px(11, 1.3), C.red, '#001450'); }
+    txt(`delay now: ${Math.round(sum)} min`, W - 24, H - 6.2 * s - 30, px(20, 2.8), sum ? C.red : C.ok, 'right', 600, false); }
   const running = () => { const R = replan(D.solution || D.timetable); R.trains = capacity(R.trains); return R; };
   function drawTrain(tr, col = C.trn, label = true) {
     const L = 5.6 * s, hgt = 2.1 * s; ctx.save(); ctx.translate(X(tr.x), Y(tr.y)); const flip = Math.cos(tr.ang) < 0; ctx.rotate(tr.ang);
@@ -221,7 +229,7 @@ const MapView = (() => {
 
   // ------------------------------------------------------------ lenses
   const LENS = {
-    world(t) { drawTracks(); drawStations(); if (D.timetable) { const R = running(); trainsFrom({trains: R.trains}, t).forEach(tr => drawTrain(tr, tr.waiting || R.detoured.has(tr.id) ? C.red : C.trn)); drawLoad(R.trains, t); bottomChips(costChip(R)); } else trains(t).forEach(tr => drawTrain(tr));  /* solved timetable + disruptions + station capacity */ if (D.timetable || st.routes.length) clock(t);
+    world(t) { drawTracks(); drawStations(); if (D.timetable) { const R = running(); const on = trainsFrom({trains: R.trains}, t); on.forEach(tr => drawTrain(tr, tr.waiting || R.detoured.has(tr.id) ? C.red : C.trn)); drawLoad(R.trains, t); drawDelays(R, on, t); bottomChips(costChip(R)); } else trains(t).forEach(tr => drawTrain(tr));  /* solved timetable + disruptions + station capacity */ if (D.timetable || st.routes.length) clock(t);
       if (!stations().length && !Object.keys(D.world?.terrain || {}).length) txt('an empty world', W / 2, H / 2, px(18, 2.2), 'rgba(207,227,232,.35)', 'center', 400, false); },
 
     tokens() {
@@ -298,7 +306,7 @@ const MapView = (() => {
     disrupt(t) {
       st.hits = []; const R = running();
       drawTracks(.5); for (const k of st.dis) if (geo[k]) stroke(geo[k].poly, C.red, px(3, .6), [8, 6]);
-      drawStations(.9); trainsFrom({trains: R.trains}, t).forEach(tr => drawTrain(tr, tr.waiting || R.detoured.has(tr.id) ? C.red : C.trn)); drawLoad(R.trains, t);
+      drawStations(.9); const on = trainsFrom({trains: R.trains}, t); on.forEach(tr => drawTrain(tr, tr.waiting || R.detoured.has(tr.id) ? C.red : C.trn)); drawLoad(R.trains, t); drawDelays(R, on, t);
       for (const [k, g] of Object.entries(geo)) { const m = pointAt(g.poly, g.L, .5), on = st.dis.has(k), x = X(m[0]), y = Y(m[1]);
         ctx.beginPath(); ctx.arc(x, y, 1.6 * s, 0, 6.3); ctx.fillStyle = on ? C.red : 'rgba(0,14,58,.9)'; ctx.fill(); ctx.strokeStyle = on ? '#fff' : C.red; ctx.lineWidth = 2; ctx.stroke();
         txt(on ? '✕' : '!', x, y + 1, 1.8 * s, on ? '#001450' : C.red, 'center', 600, false); st.hits.push({x, y, r: 2.2 * s, k}); }

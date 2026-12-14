@@ -1,0 +1,161 @@
+{
+ "objective": "min \u03a3_l c_l \u00b7 f_l",
+ "constraints": [
+  "\u03a3_{l \u220b e} cap_l \u00b7 f_l \u2265 d_e   \u2200 sections e",
+  "f_l \u2208 {0,\u2026,4}"
+ ],
+ "total_cost_per_hour": 25780,
+ "lines": [
+  {
+   "id": "ICE 1",
+   "route": [
+    "BE",
+    "BF",
+    "LE"
+   ],
+   "c": 2760,
+   "cap": 450,
+   "f": 4
+  },
+  {
+   "id": "ICE 2",
+   "route": [
+    "BE",
+    "EW",
+    "DD"
+   ],
+   "c": 2520,
+   "cap": 450,
+   "f": 3
+  },
+  {
+   "id": "RE 3",
+   "route": [
+    "LE",
+    "RI",
+    "DD"
+   ],
+   "c": 1890,
+   "cap": 300,
+   "f": 0
+  },
+  {
+   "id": "RB 4",
+   "route": [
+    "HA",
+    "LE"
+   ],
+   "c": 500,
+   "cap": 150,
+   "f": 0
+  },
+  {
+   "id": "RE 5",
+   "route": [
+    "HA",
+    "LE",
+    "RI",
+    "DD"
+   ],
+   "c": 2590,
+   "cap": 300,
+   "f": 2
+  },
+  {
+   "id": "S 1",
+   "route": [
+    "HA",
+    "LE"
+   ],
+   "c": 500,
+   "cap": 250,
+   "f": 4
+  }
+ ],
+ "sections": [
+  {
+   "a": "BE",
+   "b": "BF",
+   "demand": 1590,
+   "seats": 1800
+  },
+  {
+   "a": "BF",
+   "b": "LE",
+   "demand": 1590,
+   "seats": 1800
+  },
+  {
+   "a": "LE",
+   "b": "BF",
+   "demand": 1590,
+   "seats": 1800
+  },
+  {
+   "a": "BF",
+   "b": "BE",
+   "demand": 1590,
+   "seats": 1800
+  },
+  {
+   "a": "BE",
+   "b": "EW",
+   "demand": 920,
+   "seats": 1350
+  },
+  {
+   "a": "EW",
+   "b": "DD",
+   "demand": 920,
+   "seats": 1350
+  },
+  {
+   "a": "DD",
+   "b": "EW",
+   "demand": 920,
+   "seats": 1350
+  },
+  {
+   "a": "EW",
+   "b": "BE",
+   "demand": 920,
+   "seats": 1350
+  },
+  {
+   "a": "LE",
+   "b": "HA",
+   "demand": 1570,
+   "seats": 1600
+  },
+  {
+   "a": "HA",
+   "b": "LE",
+   "demand": 1570,
+   "seats": 1600
+  },
+  {
+   "a": "LE",
+   "b": "RI",
+   "demand": 500,
+   "seats": 600
+  },
+  {
+   "a": "RI",
+   "b": "DD",
+   "demand": 500,
+   "seats": 600
+  },
+  {
+   "a": "DD",
+   "b": "RI",
+   "demand": 500,
+   "seats": 600
+  },
+  {
+   "a": "RI",
+   "b": "LE",
+   "demand": 500,
+   "seats": 600
+  }
+ ]
+}

@@ -23,6 +23,16 @@
    "trips": 9200
   },
   {
+   "from": "BE",
+   "to": "HA",
+   "trips": 3700
+  },
+  {
+   "from": "HA",
+   "to": "BE",
+   "trips": 3700
+  },
+  {
    "from": "LE",
    "to": "DD",
    "trips": 4200
@@ -31,6 +41,26 @@
    "from": "DD",
    "to": "LE",
    "trips": 4200
+  },
+  {
+   "from": "LE",
+   "to": "HA",
+   "trips": 11200
+  },
+  {
+   "from": "HA",
+   "to": "LE",
+   "trips": 11200
+  },
+  {
+   "from": "DD",
+   "to": "HA",
+   "trips": 800
+  },
+  {
+   "from": "HA",
+   "to": "DD",
+   "trips": 800
   }
  ]
 }

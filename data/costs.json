@@ -3,5 +3,8 @@
  "about": "cost of the running plan vs. the timetable; train class = first word of the service",
  "delay_per_min": {"ICE": 100, "RE": 50, "RB": 30, "S": 25},
  "cancel_per_train": {"ICE": 8000, "RE": 3000, "RB": 1500, "S": 1200},
- "detour_per_extra_min": 40
+ "detour_per_extra_min": 40,
+ "operate_per_train_min": {"ICE": 60, "RE": 35, "RB": 25, "S": 25},
+ "seats": {"ICE": 450, "RE": 300, "RB": 150, "S": 250},
+ "peak_hour_share": 0.1
 }

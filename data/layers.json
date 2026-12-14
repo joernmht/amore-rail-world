@@ -22,6 +22,12 @@
    "title": "Disruptions",
    "lens": "disrupt",
    "about": "Click a line to block it; switch decides whether affected trains are cancelled or detoured on the shortest open path."
+  },
+  {
+   "id": "lineplan",
+   "title": "Line planning",
+   "lens": "lineplan",
+   "about": "Cost-minimal trains per hour per line (MILP) with the demand as constraint: formulas, and seats vs passengers on every section."
   }
  ]
 }

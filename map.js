@@ -3,7 +3,7 @@ const MapView = (() => {
   const C = {field: '#001450', trk: '#dbe9ee', stn: '#36b8bf', trn: '#f0922e', red: '#ff667e', ok: '#7ee0a1', vio: '#a98bf0', ink: '#eaf1ff', dim: '#8fa6d6'};
   const FONT = '"Noto Sans", system-ui, sans-serif';
   let cv, ctx, W = 0, H = 0, s = 1, ox = 0, oy = 0, lens = 'world', geo = {}, terrainCv = null, started = false;
-  const D = {world: null, timetable: null, conflicts: null, solution: null, dispatch: null, demand: null, disruptions: null, costs: null};
+  const D = {world: null, timetable: null, conflicts: null, solution: null, dispatch: null, demand: null, disruptions: null, costs: null, lineplan: null};
   const opts = {T: 1, speed: 1.25, solved: true};
   const st = {t0: performance.now(), routes: [], seen: null, fresh: {}, hits: [], dis: new Set(), policy: 'detour'};
   const X = x => ox + x * s, Y = y => oy + y * s;
@@ -316,6 +316,22 @@ const MapView = (() => {
       bottomChips([[pol, st.policy === 'detour' ? C.vio : C.red, '#001450'], [`${st.dis.size} line${st.dis.size === 1 ? '' : 's'} blocked`, '#123a8a', C.ink, C.red],
         [`${R.cancelled.length} cancelled`, R.cancelled.length ? C.red : '#123a8a', R.cancelled.length ? '#001450' : C.ink], [`${R.detoured.size} detoured · +${R.extra} min`, '#123a8a', C.ink, C.red], ...costChip(R).slice(0, 1)]);
       st.hits.push({x0: 22, y0: y0 - px(14, 1.5), x1: 22 + pw, y1: y0 + px(14, 1.5), policy: true}); clock(t);
+    },
+
+    // line planning MILP as formulas; on the map: seats ≥ demand on every section
+    lineplan() {
+      const P = D.lineplan; drawTracks(.35); drawStations(.9); title('Optimisation: line planning', 'cheapest number of trains per hour such that every passenger has a seat');
+      if (!P) return; const seen = {};
+      for (const e of P.sections) { const g = link(e.a, e.b); if (!g) continue; const k = key(e.a, e.b), side = seen[k] = (seen[k] || 0) + 1, ok = e.seats >= e.demand;
+        stroke(offset(g.poly, side === 1 ? 1.05 : -1.05), ok ? C.ok : C.red, 1 + 6 * s * e.demand / 2000);
+        const m = pointAt(g.poly, g.L, side === 1 ? .38 : .62), o = side === 1 ? 3.2 : -3.2;
+        chip(`${e.demand} ≤ ${e.seats}`, X(m[0] - Math.sin(m[2]) * o), Y(m[1] + Math.cos(m[2]) * o), px(10, 1.15), ok ? '#0d3a2a' : C.red, ok ? C.ok : '#001450', 'center', ok ? C.ok : null); }
+      const x0 = 22, F = px(15, 1.7); let y = 30 + 6 * s;
+      ctx.fillStyle = 'rgba(0,14,58,.88)'; ctx.beginPath(); ctx.roundRect(x0 - 10, y - F * 1.3, F * 21, F * (5.8 + P.lines.length * 1.25), 12); ctx.fill();
+      txt(P.objective, x0, y, F * 1.15, C.trn, 'left', 600, false); y += F * 1.6;
+      for (const c of P.constraints) { txt('s.t.  ' + c, x0, y, F * .95, C.ink, 'left', 500, false); y += F * 1.3; }
+      y += F * .4; for (const l of P.lines) { txt(`f(${l.id}) = ${l.f}`, x0, y, F * .9, l.f ? C.ok : C.dim, 'left', 600, false); txt(`c = ${l.c} €/h · cap = ${l.cap} seats`, x0 + F * 7, y, F * .85, C.dim, 'left', 400, false); y += F * 1.25; }
+      bottomChips([[`cost ${P.total_cost_per_hour.toLocaleString('en')} € per hour`, C.trn, '#001450'], ['label = passengers ≤ seats per peak hour, each direction', '#123a8a', C.ink, C.ok]]);
     },
 
     // what an agent sees and can do: a window and a few levers

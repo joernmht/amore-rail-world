@@ -28,6 +28,12 @@
    "title": "Line planning",
    "lens": "lineplan",
    "about": "Cost-minimal trains per hour per line (MILP) with the demand as constraint: formulas, and seats vs passengers on every section."
+  },
+  {
+   "id": "harness",
+   "title": "Harness",
+   "lens": "harness",
+   "about": "The agent itself: Claude Code with Claude Opus 5.5, its built-in tools, the MCP server, skills, our scripts and the data it writes."
   }
  ]
 }

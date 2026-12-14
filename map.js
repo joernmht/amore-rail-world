@@ -3,7 +3,7 @@ const MapView = (() => {
   const C = {field: '#001450', trk: '#dbe9ee', stn: '#36b8bf', trn: '#f0922e', red: '#ff667e', ok: '#7ee0a1', vio: '#a98bf0', ink: '#eaf1ff', dim: '#8fa6d6'};
   const FONT = '"Noto Sans", system-ui, sans-serif';
   let cv, ctx, W = 0, H = 0, s = 1, ox = 0, oy = 0, lens = 'world', geo = {}, terrainCv = null, started = false;
-  const D = {world: null, timetable: null, conflicts: null, solution: null, dispatch: null, demand: null, disruptions: null, costs: null, lineplan: null};
+  const D = {world: null, timetable: null, conflicts: null, solution: null, dispatch: null, demand: null, disruptions: null, costs: null, lineplan: null, harness: null};
   const opts = {T: 1, speed: 1.25, solved: true};
   const st = {t0: performance.now(), routes: [], seen: null, fresh: {}, hits: [], dis: new Set(), policy: 'detour'};
   const X = x => ox + x * s, Y = y => oy + y * s;
@@ -332,6 +332,19 @@ const MapView = (() => {
       for (const c of P.constraints) { txt('s.t.  ' + c, x0, y, F * .95, C.ink, 'left', 500, false); y += F * 1.3; }
       y += F * .4; for (const l of P.lines) { txt(`f(${l.id}) = ${l.f}`, x0, y, F * .9, l.f ? C.ok : C.dim, 'left', 600, false); txt(`c = ${l.c} €/h · cap = ${l.cap} seats`, x0 + F * 7, y, F * .85, C.dim, 'left', 400, false); y += F * 1.25; }
       bottomChips([[`cost ${P.total_cost_per_hour.toLocaleString('en')} € per hour`, C.trn, '#001450'], ['label = passengers ≤ seats per peak hour, each direction', '#123a8a', C.ink, C.ok]]);
+    },
+
+    // the agent's harness: model in the middle, tool groups around it
+    harness() {
+      const Hh = D.harness; drawTracks(.2); drawStations(.3, false); title('Harness', 'what the agent is, and what it can touch');
+      if (!Hh) return; const cx = W / 2, cy = H / 2 - 2 * s, F = px(13, 1.45), G = Hh.groups || [];
+      G.forEach((g, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / G.length, gx = cx + Math.cos(a) * 46 * s, gy = cy + Math.sin(a) * 27 * s, col = C[g.colour] || C.stn;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(gx, gy); ctx.strokeStyle = col; ctx.globalAlpha = .5; ctx.lineWidth = 2; ctx.stroke(); ctx.globalAlpha = 1;
+        txt(g.name, gx, gy - F * 1.2 * Math.ceil(g.items.length / 3) / 2 - F * 1.3, F * 1.1, col, 'center', 600);
+        g.items.forEach((it, j) => { const r = Math.floor(j / 3), n = Math.min(3, g.items.length - r * 3), c = j % 3; chip(it, gx + (c - (n - 1) / 2) * F * 7.6, gy + (r - (Math.ceil(g.items.length / 3) - 1) / 2) * F * 2.1, F * .9, '#0a2468', C.ink, 'center', col); }); });
+      ctx.beginPath(); ctx.arc(cx, cy, 9 * s, 0, 6.3); ctx.fillStyle = '#001450'; ctx.fill(); ctx.strokeStyle = C.trn; ctx.lineWidth = 3; ctx.stroke();
+      txt(Hh.agent, cx, cy - F * .8, F * 1.3, C.ink, 'center', 600, false); txt(Hh.model, cx, cy + F * .8, F * 1.05, C.trn, 'center', 600, false);
+      bottomChips([[Hh.harness, '#123a8a', C.ink, C.trn], [Hh.llm_endpoint, '#123a8a', C.dim, C.vio]]);
     },
 
     // what an agent sees and can do: a window and a few levers

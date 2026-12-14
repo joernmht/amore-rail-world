@@ -1,0 +1,13 @@
+{
+ "agent": "Claude Code",
+ "model": "Claude Opus 5.5",
+ "harness": "Claude Agent SDK · runs in a sandboxed working directory (this git repo)",
+ "groups": [
+  {"name": "Built-in tools", "colour": "stn", "items": ["Bash", "Read", "Write", "Edit", "WebFetch", "WebSearch", "Monitor", "Skill", "Workflow", "Schedule / Cron"]},
+  {"name": "MCP server: lab", "colour": "trn", "items": ["next_station", "papers"]},
+  {"name": "Skills", "colour": "vio", "items": ["add-layer", "dataviz", "code-review", "simplify"]},
+  {"name": "Our scripts", "colour": "ok", "items": ["timetable.py", "single_track.py", "lineplan.py", "demand.py", "PuLP + HiGHS"]},
+  {"name": "World = data", "colour": "ink", "items": ["world.json", "timetable.json", "solution.json", "lineplan.json", "costs.json", "map.js", "git push"]}
+ ],
+ "llm_endpoint": "LLM for our own programs: local proxy /api/llm (key stays on the server)"
+}

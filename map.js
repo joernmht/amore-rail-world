@@ -3,9 +3,9 @@ const MapView = (() => {
   const C = {field: '#001450', trk: '#dbe9ee', stn: '#36b8bf', trn: '#f0922e', red: '#ff667e', ok: '#7ee0a1', vio: '#a98bf0', ink: '#eaf1ff', dim: '#8fa6d6'};
   const FONT = '"Noto Sans", system-ui, sans-serif';
   let cv, ctx, W = 0, H = 0, s = 1, ox = 0, oy = 0, lens = 'world', geo = {}, terrainCv = null, started = false;
-  const D = {world: null, timetable: null, conflicts: null, solution: null, dispatch: null, demand: null};
+  const D = {world: null, timetable: null, conflicts: null, solution: null, dispatch: null, demand: null, disruptions: null};
   const opts = {T: 1, speed: 1.25, solved: true};
-  const st = {t0: performance.now(), routes: [], seen: null, fresh: {}};
+  const st = {t0: performance.now(), routes: [], seen: null, fresh: {}, hits: [], dis: new Set(), policy: 'detour'};
   const X = x => ox + x * s, Y = y => oy + y * s;
 
   // ------------------------------------------------------------ helpers
@@ -148,6 +148,30 @@ const MapView = (() => {
     return out;
   }
   const trains = t => D.timetable ? trainsFrom(D.timetable, t) : shuttle(t);
+  // replan the timetable around blocked lines: cancel the train, or detour it on the shortest open path (1 min per 3 units)
+  function path(a, b) {
+    const dist = {[a]: 0}, prev = {}, todo = new Set(stations().map(x => x.id));
+    while (todo.size) { let u = null; for (const v of todo) if (dist[v] != null && (u == null || dist[v] < dist[u])) u = v; if (u == null || u === b) break; todo.delete(u);
+      for (const [k, g] of Object.entries(geo)) { if (st.dis.has(k) || (g.a !== u && g.b !== u)) continue; const v = g.a === u ? g.b : g.a, d = dist[u] + g.L[g.L.length - 1];
+        if (dist[v] == null || d < dist[v]) { dist[v] = d; prev[v] = u; } } }
+    if (dist[b] == null) return null; const p = [b]; while (p[0] !== a) p.unshift(prev[p[0]]); return p;
+  }
+  function replan(tt) {
+    const out = {trains: [], cancelled: [], detoured: new Set(), extra: 0};
+    for (const tr of tt?.trains || []) {
+      const p = tr.stops || [], ns = [{...p[0]}]; let shift = 0, ok = true;
+      for (let i = 1; i < p.length; i++) { const a = p[i - 1], b = p[i], k = key(S(a.station)?.id, S(b.station)?.id);
+        if (!st.dis.has(k)) { ns.push({...b, arr: b.arr + shift, ...(b.dep != null ? {dep: b.dep + shift} : {})}); continue; }
+        if (st.policy === 'cancel') { ok = false; break; }
+        const q = path(S(a.station).id, S(b.station).id); if (!q) { ok = false; break; }
+        let tm = ns[ns.length - 1].dep ?? (a.dep + shift);
+        for (let j = 1; j < q.length; j++) { const g = geo[key(q[j - 1], q[j])]; tm += Math.ceil(g.L[g.L.length - 1] / 3); if (j < q.length - 1) ns.push({station: q[j], arr: tm, dep: tm}); }
+        const add = tm - (b.arr + shift); shift += add; out.extra += add; out.detoured.add(tr.id);
+        ns.push({...b, arr: b.arr + shift, ...(b.dep != null ? {dep: b.dep + shift} : {})}); }
+      if (ok) out.trains.push({...tr, stops: ns}); else out.cancelled.push(tr.id);
+    }
+    return out;
+  }
   function drawTrain(tr, col = C.trn, label = true) {
     const L = 5.6 * s, hgt = 2.1 * s; ctx.save(); ctx.translate(X(tr.x), Y(tr.y)); const flip = Math.cos(tr.ang) < 0; ctx.rotate(tr.ang);
     ctx.beginPath(); ctx.roundRect(-L / 2, -hgt / 2, L, hgt, hgt / 2); ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 10; ctx.fill(); ctx.shadowBlur = 0;
@@ -234,6 +258,22 @@ const MapView = (() => {
       bottomChips([[`${tot.toLocaleString('en')} trips per day`, C.vio, '#001450'], [D.demand?.model || 'no demand yet', '#123a8a', C.ink, C.vio]]);
     },
 
+    // disruptions: a button on every line (click = block it) and a switch: cancel or detour
+    disrupt(t) {
+      st.hits = []; const R = replan(D.timetable);
+      drawTracks(.5); for (const k of st.dis) if (geo[k]) stroke(geo[k].poly, C.red, px(3, .6), [8, 6]);
+      drawStations(.9); trainsFrom({trains: R.trains}, t).forEach(tr => drawTrain(tr, R.detoured.has(tr.id) ? C.vio : C.trn));
+      for (const [k, g] of Object.entries(geo)) { const m = pointAt(g.poly, g.L, .5), on = st.dis.has(k), x = X(m[0]), y = Y(m[1]);
+        ctx.beginPath(); ctx.arc(x, y, 1.6 * s, 0, 6.3); ctx.fillStyle = on ? C.red : 'rgba(0,14,58,.9)'; ctx.fill(); ctx.strokeStyle = on ? '#fff' : C.red; ctx.lineWidth = 2; ctx.stroke();
+        txt(on ? '✕' : '!', x, y + 1, 1.8 * s, on ? '#001450' : C.red, 'center', 600, false); st.hits.push({x, y, r: 2.2 * s, k}); }
+      title('Disruptions', 'click a line to block it · click the switch: cancel or detour');
+      const pol = st.policy === 'detour' ? 'on disruption: DETOUR' : 'on disruption: CANCEL', y0 = H - 3.2 * s - 30;
+      ctx.font = `600 ${px(14, 1.5)}px ${FONT}`; const pw = ctx.measureText(pol).width + px(14, 1.5) * 1.1;
+      bottomChips([[pol, st.policy === 'detour' ? C.vio : C.red, '#001450'], [`${st.dis.size} line${st.dis.size === 1 ? '' : 's'} blocked`, '#123a8a', C.ink, C.red],
+        [`${R.cancelled.length} cancelled`, R.cancelled.length ? C.red : '#123a8a', R.cancelled.length ? '#001450' : C.ink], [`${R.detoured.size} detoured · +${R.extra} min`, '#123a8a', C.ink, C.vio]]);
+      st.hits.push({x0: 22, y0: y0 - px(14, 1.5), x1: 22 + pw, y1: y0 + px(14, 1.5), policy: true}); clock(t);
+    },
+
     // what an agent sees and can do: a window and a few levers
     agent(t) {
       const dis = D.dispatch, decs = (dis?.decisions || []).filter(d => S(d.at));
@@ -265,8 +305,12 @@ const MapView = (() => {
     requestAnimationFrame(frame);
   }
   const api = {
-    init(canvas, o = {}) { cv = canvas; ctx = cv.getContext('2d'); Object.assign(opts, o); size(); addEventListener('resize', size); if (!started) { started = true; frame(); } return api; },
-    setData(d) { const worldChanged = 'world' in d; Object.assign(D, d); if (worldChanged) { size(); build(); } },
+    init(canvas, o = {}) { cv = canvas; ctx = cv.getContext('2d'); Object.assign(opts, o); size(); addEventListener('resize', size);
+      cv.addEventListener('click', e => { if (lens !== 'disrupt') return; const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;  // disruption buttons
+        for (const h of st.hits) { if (h.policy && x >= h.x0 && x <= h.x1 && y >= h.y0 && y <= h.y1) { st.policy = st.policy === 'detour' ? 'cancel' : 'detour'; return; }
+          if (h.k && Math.hypot(x - h.x, y - h.y) < h.r) { st.dis.has(h.k) ? st.dis.delete(h.k) : st.dis.add(h.k); return; } } }); if (!started) { started = true; frame(); } return api; },
+    setData(d) { const worldChanged = 'world' in d; Object.assign(D, d); if (worldChanged) { size(); build(); }
+      if (d.disruptions) { st.dis = new Set((d.disruptions.links || []).map(([a, b]) => key(a, b))); st.policy = d.disruptions.policy || st.policy; } },  // data/disruptions.json sets the buttons too
     setLens(l) { lens = l; }, set(o) { Object.assign(opts, o); }, get lens() { return lens; }, get data() { return D; }, get opts() { return opts; },
     // poll data files (works on the stage and on the public page); onChange(name, json)
     poll(base = 'data/', onChange, every = 1500) {

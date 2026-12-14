@@ -16,6 +16,12 @@
    "title": "Single track",
    "lens": "model",
    "about": "The single track Halle-Leipzig as a shared resource: conflicts in the plan and the MILP's order of trains (green)."
+  },
+  {
+   "id": "disrupt",
+   "title": "Disruptions",
+   "lens": "disrupt",
+   "about": "Click a line to block it; switch decides whether affected trains are cancelled or detoured on the shortest open path."
   }
  ]
 }

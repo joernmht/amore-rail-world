@@ -1,0 +1,36 @@
+{
+ "unit": "trips per day",
+ "model": "gravity: k\u00b7Pi\u00b7Pj/d\u00b2",
+ "od": [
+  {
+   "from": "BE",
+   "to": "LE",
+   "trips": 12200
+  },
+  {
+   "from": "LE",
+   "to": "BE",
+   "trips": 12200
+  },
+  {
+   "from": "BE",
+   "to": "DD",
+   "trips": 9200
+  },
+  {
+   "from": "DD",
+   "to": "BE",
+   "trips": 9200
+  },
+  {
+   "from": "LE",
+   "to": "DD",
+   "trips": 4200
+  },
+  {
+   "from": "DD",
+   "to": "LE",
+   "trips": 4200
+  }
+ ]
+}

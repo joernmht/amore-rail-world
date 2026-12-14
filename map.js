@@ -3,7 +3,7 @@ const MapView = (() => {
   const C = {field: '#001450', trk: '#dbe9ee', stn: '#36b8bf', trn: '#f0922e', red: '#ff667e', ok: '#7ee0a1', vio: '#a98bf0', ink: '#eaf1ff', dim: '#8fa6d6'};
   const FONT = '"Noto Sans", system-ui, sans-serif';
   let cv, ctx, W = 0, H = 0, s = 1, ox = 0, oy = 0, lens = 'world', geo = {}, terrainCv = null, started = false;
-  const D = {world: null, timetable: null, conflicts: null, solution: null, dispatch: null};
+  const D = {world: null, timetable: null, conflicts: null, solution: null, dispatch: null, demand: null};
   const opts = {T: 1, speed: 1.25, solved: true};
   const st = {t0: performance.now(), routes: [], seen: null, fresh: {}};
   const X = x => ox + x * s, Y = y => oy + y * s;
@@ -215,6 +215,21 @@ const MapView = (() => {
       if (conf) list.push([`${conf.length} conflict${conf.length === 1 ? '' : 's'} in the plan`, solved ? '#123a8a' : C.red, solved ? C.ink : '#001450', C.red]); else if (live) list.push([`${live} conflict${live > 1 ? 's' : ''} now`, C.red, '#001450']);
       if (D.solution) list.push([`MILP${solved ? '' : ' (hidden)'}: Σ +${D.solution.total_delay_min ?? '?'} min`, solved ? C.ok : '#123a8a', solved ? '#001450' : C.ink, C.ok]);
       bottomChips(list); clock(t);
+    },
+
+    // travel demand: one curved band per direction, width = trips per day, dots = travellers
+    demand() {
+      drawTracks(.25); const od = D.demand?.od || [], mx = Math.max(1, ...od.map(o => o.trips)), el = (performance.now() - st.t0) / 1000;
+      let tot = 0;
+      for (const o of od) { const a = S(o.from), b = S(o.to); if (!a || !b || !o.trips) continue; tot += o.trips;
+        const dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1, bend = l * .12, m = [(a.x + b.x) / 2 - dy / l * bend, (a.y + b.y) / 2 + dx / l * bend];
+        const poly = spline([[a.x, a.y], m, [b.x, b.y]]), L = lengths(poly), w = 2 + 9 * s * o.trips / mx;
+        stroke(poly, 'rgba(169,139,240,.55)', w);
+        const n = Math.max(2, Math.round(10 * o.trips / mx)); for (let k = 0; k < n; k++) { const q = pointAt(poly, L, ((el * .12 + k / n) % 1)); ctx.beginPath(); ctx.arc(X(q[0]), Y(q[1]), .5 * s, 0, 6.3); ctx.fillStyle = '#fff'; ctx.fill(); }
+        const c = pointAt(poly, L, .5); chip(o.trips.toLocaleString('en'), X(c[0]), Y(c[1]), px(12, 1.4), C.vio, '#001450'); }
+      drawStations();
+      title('Demand', 'people who want to travel between the towns, per day and direction');
+      bottomChips([[`${tot.toLocaleString('en')} trips per day`, C.vio, '#001450'], [D.demand?.model || 'no demand yet', '#123a8a', C.ink, C.vio]]);
     },
 
     // what an agent sees and can do: a window and a few levers

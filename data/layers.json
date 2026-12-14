@@ -1,9 +1,6 @@
 {
  "layers": [
-  {
-   "id": "world",
-   "title": "World",
-   "lens": "world"
-  }
+  {"id": "world", "title": "World", "lens": "world"},
+  {"id": "demand", "title": "Demand", "lens": "demand", "about": "Trips per day between the towns (gravity model); band width = demand, one band per direction."}
  ]
 }

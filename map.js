@@ -7,6 +7,9 @@ const MapView = (() => {
   const opts = {T: 1, speed: 1.25, solved: true};
   const st = {t0: performance.now(), routes: [], seen: null, fresh: {}, hits: [], dis: new Set(), policy: 'detour'};
   const X = x => ox + x * s, Y = y => oy + y * s;
+  // clicked disruptions survive a reload (stored in this browser)
+  function saveDis() { try { localStorage.setItem('amore.disruptions', JSON.stringify({dis: [...st.dis], policy: st.policy})); } catch {} }
+  try { const j = JSON.parse(localStorage.getItem('amore.disruptions') || 'null'); if (j) { st.dis = new Set(j.dis || []); st.policy = j.policy || 'detour'; } } catch {}
 
   // ------------------------------------------------------------ helpers
   function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -329,8 +332,8 @@ const MapView = (() => {
   const api = {
     init(canvas, o = {}) { cv = canvas; ctx = cv.getContext('2d'); Object.assign(opts, o); size(); addEventListener('resize', size);
       cv.addEventListener('click', e => { if (lens !== 'disrupt') return; const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;  // disruption buttons
-        for (const h of st.hits) { if (h.policy && x >= h.x0 && x <= h.x1 && y >= h.y0 && y <= h.y1) { st.policy = st.policy === 'detour' ? 'cancel' : 'detour'; return; }
-          if (h.k && Math.hypot(x - h.x, y - h.y) < h.r) { st.dis.has(h.k) ? st.dis.delete(h.k) : st.dis.add(h.k); return; } } }); if (!started) { started = true; frame(); } return api; },
+        for (const h of st.hits) { if (h.policy && x >= h.x0 && x <= h.x1 && y >= h.y0 && y <= h.y1) { st.policy = st.policy === 'detour' ? 'cancel' : 'detour'; saveDis(); return; }
+          if (h.k && Math.hypot(x - h.x, y - h.y) < h.r) { st.dis.has(h.k) ? st.dis.delete(h.k) : st.dis.add(h.k); saveDis(); return; } } }); if (!started) { started = true; frame(); } return api; },
     setData(d) { const worldChanged = 'world' in d; Object.assign(D, d); if (worldChanged) { size(); build(); }
       if (d.disruptions) { st.dis = new Set((d.disruptions.links || []).map(([a, b]) => key(a, b))); st.policy = d.disruptions.policy || st.policy; } },  // data/disruptions.json sets the buttons too
     setLens(l) { lens = l; }, set(o) { Object.assign(opts, o); }, get lens() { return lens; }, get data() { return D; }, get opts() { return opts; },

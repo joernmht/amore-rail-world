@@ -161,7 +161,7 @@ const MapView = (() => {
 
   // ------------------------------------------------------------ lenses
   const LENS = {
-    world(t) { drawTracks(); drawStations(); trains(t).forEach(tr => drawTrain(tr)); if (D.timetable || st.routes.length) clock(t);
+    world(t) { drawTracks(); drawStations(); (D.solution ? trainsFrom(D.solution, t) : trains(t)).forEach(tr => drawTrain(tr));  /* solved timetable if there is one */ if (D.timetable || st.routes.length) clock(t);
       if (!stations().length && !Object.keys(D.world?.terrain || {}).length) txt('an empty world', W / 2, H / 2, px(18, 2.2), 'rgba(207,227,232,.35)', 'center', 400, false); },
 
     tokens() {

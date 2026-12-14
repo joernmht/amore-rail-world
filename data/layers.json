@@ -1,6 +1,21 @@
 {
  "layers": [
-  {"id": "world", "title": "World", "lens": "world"},
-  {"id": "demand", "title": "Demand", "lens": "demand", "about": "Trips per day between the towns (gravity model); band width = demand, one band per direction."}
+  {
+   "id": "world",
+   "title": "World",
+   "lens": "world"
+  },
+  {
+   "id": "demand",
+   "title": "Demand",
+   "lens": "demand",
+   "about": "Trips per day between the towns (gravity model); band width = demand, one band per direction."
+  },
+  {
+   "id": "model",
+   "title": "Single track",
+   "lens": "model",
+   "about": "The single track Halle-Leipzig as a shared resource: conflicts in the plan and the MILP's order of trains (green)."
+  }
  ]
 }

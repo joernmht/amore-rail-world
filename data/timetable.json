@@ -335,6 +335,120 @@
      "arr": 545
     }
    ]
+  },
+  {
+   "id": "RE 5-1",
+   "service": "RE 5",
+   "stops": [
+    {
+     "station": "HA",
+     "dep": 370
+    },
+    {
+     "station": "LE",
+     "arr": 380,
+     "dep": 382
+    },
+    {
+     "station": "DD",
+     "arr": 408
+    }
+   ]
+  },
+  {
+   "id": "RE 5-2",
+   "service": "RE 5",
+   "stops": [
+    {
+     "station": "HA",
+     "dep": 430
+    },
+    {
+     "station": "LE",
+     "arr": 440,
+     "dep": 442
+    },
+    {
+     "station": "DD",
+     "arr": 468
+    }
+   ]
+  },
+  {
+   "id": "RE 5-3",
+   "service": "RE 5",
+   "stops": [
+    {
+     "station": "HA",
+     "dep": 490
+    },
+    {
+     "station": "LE",
+     "arr": 500,
+     "dep": 502
+    },
+    {
+     "station": "DD",
+     "arr": 528
+    }
+   ]
+  },
+  {
+   "id": "RE 5-4",
+   "service": "RE 5",
+   "stops": [
+    {
+     "station": "DD",
+     "dep": 415
+    },
+    {
+     "station": "LE",
+     "arr": 441,
+     "dep": 443
+    },
+    {
+     "station": "HA",
+     "arr": 453
+    }
+   ]
+  },
+  {
+   "id": "RE 5-5",
+   "service": "RE 5",
+   "stops": [
+    {
+     "station": "DD",
+     "dep": 475
+    },
+    {
+     "station": "LE",
+     "arr": 501,
+     "dep": 503
+    },
+    {
+     "station": "HA",
+     "arr": 513
+    }
+   ]
+  },
+  {
+   "id": "RE 5-6",
+   "service": "RE 5",
+   "stops": [
+    {
+     "station": "DD",
+     "dep": 535
+    },
+    {
+     "station": "LE",
+     "arr": 561,
+     "dep": 563
+    },
+    {
+     "station": "HA",
+     "arr": 573
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,13 @@
+{
+ "steps": [
+  {"who": "Class", "what": "discusses, decides", "colour": "ink"},
+  {"who": "Jörn", "what": "speaks a request", "colour": "trn"},
+  {"who": "Speech to text", "what": "transcript → prompt", "colour": "dim"},
+  {"who": "Claude Code", "what": "reads files, thinks, plans", "colour": "trn"},
+  {"who": "Tools", "what": "Write / Edit data, run scripts, MILP", "colour": "stn"},
+  {"who": "Repository", "what": "data/*.json, map.js · git commit + push", "colour": "ok"},
+  {"who": "Map", "what": "re-reads data every 1.5 s", "colour": "vio"},
+  {"who": "Projector + phone", "what": "everyone sees the new world", "colour": "ink"}
+ ],
+ "note": "I never see the projector: I only see the text Jörn says and the files in the repository."
+}

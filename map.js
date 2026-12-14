@@ -3,7 +3,7 @@ const MapView = (() => {
   const C = {field: '#001450', trk: '#dbe9ee', stn: '#36b8bf', trn: '#f0922e', red: '#ff667e', ok: '#7ee0a1', vio: '#a98bf0', ink: '#eaf1ff', dim: '#8fa6d6'};
   const FONT = '"Noto Sans", system-ui, sans-serif';
   let cv, ctx, W = 0, H = 0, s = 1, ox = 0, oy = 0, lens = 'world', geo = {}, terrainCv = null, started = false;
-  const D = {world: null, timetable: null, conflicts: null, solution: null, dispatch: null, demand: null, disruptions: null, costs: null, lineplan: null, harness: null};
+  const D = {world: null, timetable: null, conflicts: null, solution: null, dispatch: null, demand: null, disruptions: null, costs: null, lineplan: null, harness: null, process: null};
   const opts = {T: 1, speed: 1.25, solved: true};
   const st = {t0: performance.now(), routes: [], seen: null, fresh: {}, hits: [], dis: new Set(), policy: 'detour'};
   const X = x => ox + x * s, Y = y => oy + y * s;
@@ -345,6 +345,19 @@ const MapView = (() => {
       ctx.beginPath(); ctx.arc(cx, cy, 9 * s, 0, 6.3); ctx.fillStyle = '#001450'; ctx.fill(); ctx.strokeStyle = C.trn; ctx.lineWidth = 3; ctx.stroke();
       txt(Hh.agent, cx, cy - F * .8, F * 1.3, C.ink, 'center', 600, false); txt(Hh.model, cx, cy + F * .8, F * 1.05, C.trn, 'center', 600, false);
       bottomChips([[Hh.harness, '#123a8a', C.ink, C.trn], [Hh.llm_endpoint, '#123a8a', C.dim, C.vio]]);
+    },
+
+    // how we work together: a loop from the class to the agent to the map and back; a token runs around it
+    process() {
+      const P = D.process; drawTracks(.2); drawStations(.3, false); title('Process', 'how Jörn, the class and the agent build this world together');
+      if (!P) return; const n = P.steps.length, cx = W / 2, cy = H / 2 - 1 * s, rx = 52 * s, ry = 27 * s, F = px(13, 1.5), pos = i => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; };
+      ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, 6.3); ctx.strokeStyle = 'rgba(143,166,214,.35)'; ctx.lineWidth = 2; ctx.setLineDash([6, 8]); ctx.stroke(); ctx.setLineDash([]);
+      const el = (performance.now() - st.t0) / 1000, u = (el / 2.2) % n, cur = Math.floor(u), a = -Math.PI / 2 + u * 2 * Math.PI / n;
+      ctx.beginPath(); ctx.arc(cx + Math.cos(a) * rx, cy + Math.sin(a) * ry, 1.1 * s, 0, 6.3); ctx.fillStyle = '#fff'; ctx.shadowColor = C.trn; ctx.shadowBlur = 16; ctx.fill(); ctx.shadowBlur = 0;
+      P.steps.forEach((p, i) => { const [x, y] = pos(i), col = C[p.colour] || C.ink, on = i === cur;
+        chip(`${i + 1}  ${p.who}`, x, y - F * .7, F * (on ? 1.25 : 1.05), on ? col : '#0a2468', on ? '#001450' : C.ink, 'center', col);
+        txt(p.what, x, y + F * 1.3, F * .9, on ? C.ink : C.dim, 'center', 500); });
+      txt('↻', cx, cy - F, F * 3, 'rgba(240,146,46,.6)', 'center', 600, false); txt(P.note, cx, cy + F * 1.6, F * .95, C.dim, 'center', 400, false);
     },
 
     // what an agent sees and can do: a window and a few levers

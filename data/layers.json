@@ -34,6 +34,12 @@
    "title": "Harness",
    "lens": "harness",
    "about": "The agent itself: Claude Code with Claude Opus 5.5, its built-in tools, the MCP server, skills, our scripts and the data it writes."
+  },
+  {
+   "id": "process",
+   "title": "Process",
+   "lens": "process",
+   "about": "How we work: class decides, J\u00f6rn speaks, transcript goes to Claude Code, it edits data and runs scripts, commits, the map re-reads the data, everyone sees it."
   }
  ]
 }
